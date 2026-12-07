@@ -8,8 +8,7 @@ import { Button } from '../ui/button';
 // Pages that skip age verification
 const AUTH_PATHS = ['/login', '/signup', '/forgot-password', '/reset-password'];
 
-// Read age verification status synchronously from cookie
-// This runs during useState initialization - no useEffect delay
+// Read the saved confirmation after hydration, when browser cookies are available.
 function readVerifiedCookie(): boolean {
     if (typeof document === 'undefined') return false; // SSR: unverified → modal in initial HTML
     return document.cookie.split(';').some(c => c.trim().startsWith('ageVerified=true'));
@@ -26,11 +25,13 @@ function setVerifiedCookie() {
 export default function AgeVerification() {
     const pathname = usePathname();
 
-    // Initialize from cookie synchronously - no delay, no useEffect needed for this
-    // SSR: returns false → modal renders in initial HTML (LCP = 3s, not 15s)
-    // Client hydration for verified users: cookie=true → no modal, no flash
-    const [isVerified, setIsVerified] = useState<boolean>(() => readVerifiedCookie());
+    // Keep SSR and the first client render identical, with the age gate in the HTML.
+    const [isVerified, setIsVerified] = useState<boolean>(false);
     const [showNotOldEnough, setShowNotOldEnough] = useState(false);
+
+    useEffect(() => {
+        setIsVerified(readVerifiedCookie());
+    }, []);
 
     useEffect(() => {
         if (isVerified) {

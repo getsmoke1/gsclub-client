@@ -16,7 +16,6 @@ import CookieBanner from "@/components/CookieBanner/CookieBanner";
 import { getSEOData } from "@/lib/seo";
 
 const SITE_URL = "https://getsmoke.com";
-const GTM_ID = "GTM-TLGTR33M";
 const GA4_ID = "G-VP2W0Z2LGE"; // Correct GA4 Measurement ID for property 445742060
 
 const unbounded = Unbounded({
@@ -163,19 +162,12 @@ export default function RootLayout({
           ]
         })}} />
         {/* ── End Static JSON-LD schemas ── */}
-        {/* Google Tag Manager */}
+        {/* Shared analytics queue for direct GA4 and Yandex Metrika */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','${GTM_ID}');
-            `,
+            __html: "window.dataLayer = window.dataLayer || [];",
           }}
         />
-        {/* End Google Tag Manager */}
         {/* Yandex Metrika - deferred after page is interactive */}
         <Script
           id="yandex-metrika"
@@ -227,16 +219,6 @@ export default function RootLayout({
         className={`${geistSans.variable} antialiased ${unbounded.variable} bg-black`}
       >
 
-        {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
-        {/* End Google Tag Manager (noscript) */}
         {/* GA4 Direct - placed in body per Next.js Script requirements */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}

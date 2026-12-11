@@ -9,7 +9,15 @@ import { Product } from "@/types/product";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seoData = await getSEOData("/");
-  return { ...buildSeoMetadata(seoData, "/") };
+  const meta = buildSeoMetadata(seoData, "/");
+  // Fallback share image for the homepage (was missing og:image)
+  if (!meta.openGraph?.images) {
+    meta.openGraph = {
+      ...(meta.openGraph ?? {}),
+      images: [{ url: "https://getsmoke.com/og-default.jpg", width: 1200, height: 630, alt: "GetSmoke - Premium Disposable Vapes" }],
+    };
+  }
+  return meta;
 }
 
 export default async function Home() {

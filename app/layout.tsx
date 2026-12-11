@@ -127,14 +127,6 @@ export default function RootLayout({
           "address": { "@type": "PostalAddress", "addressLocality": "Miami", "addressRegion": "FL", "addressCountry": "US" },
           "areaServed": { "@type": "Country", "name": "United States" },
           "contactPoint": { "@type": "ContactPoint", "telephone": "+17863680100", "email": "info@getsmoke.com", "contactType": "customer support", "areaServed": "US", "availableLanguage": "English" },
-          "hasOfferCatalog": { "@type": "OfferCatalog", "name": "Disposable Vapes", "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Geek Bar Disposable Vapes", "brand": { "@type": "Brand", "name": "Geek Bar" } } },
-            { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "RAZ Disposable Vapes", "brand": { "@type": "Brand", "name": "RAZ" } } },
-            { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "FUME Disposable Vapes", "brand": { "@type": "Brand", "name": "FUME" } } },
-            { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "HQD Disposable Vapes", "brand": { "@type": "Brand", "name": "HQD" } } },
-            { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Fifty Bar Disposable Vapes", "brand": { "@type": "Brand", "name": "Fifty Bar" } } },
-            { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Foger Disposable Vapes", "brand": { "@type": "Brand", "name": "Foger" } } }
-          ]},
           "sameAs": ["https://www.instagram.com/getsmoke.shop/"]
         })}} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({

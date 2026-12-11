@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   compress: true,           // Enable gzip compression (default: true, explicit for clarity)
   poweredByHeader: false,   // Remove X-Powered-By: Next.js header (security + minor perf)
+  // Resolve metadata before streaming for every user agent, so notFound()/permanentRedirect()
+  // in generateMetadata set a real 404/308 status (root app/loading.tsx otherwise streams a 200).
+  htmlLimitedBots: /.*/,
   // Transpile packages that use ES2022 private class fields (#field syntax)
   // Required for Safari < 14.1 compatibility
   transpilePackages: [
@@ -113,6 +116,34 @@ const nextConfig: NextConfig = {
         destination: '/brands/:brand',
         permanent: true,
       },
+      // ── Old WordPress URLs that returned 404 (Search Console, Dec 2026) ──
+      { source: '/hqd-vape', destination: '/brands/hqd', permanent: true },
+      { source: '/geekbar', destination: '/brands/geek-bar', permanent: true },
+      { source: '/geekbar-vapes', destination: '/brands/geek-bar', permanent: true },
+      { source: '/fume-vape', destination: '/brands/fume', permanent: true },
+      { source: '/flum-pebble-vape', destination: '/brands/flum-pebble', permanent: true },
+      { source: '/lost-mary-vape', destination: '/brands/lost-mary', permanent: true },
+      { source: '/oxbar-vape', destination: '/brands/oxbar', permanent: true },
+      { source: '/viho-vape', destination: '/brands/viho', permanent: true },
+      { source: '/tyson-vape', destination: '/brands/tyson-2-0', permanent: true },
+      { source: '/tyson', destination: '/brands/tyson-2-0', permanent: true },
+      { source: '/nuubez-vape', destination: '/vapes', permanent: true },
+      { source: '/blaze-vape', destination: '/vapes', permanent: true },
+      { source: '/tobacco', destination: '/vapes', permanent: true },
+      { source: '/hookah-coals', destination: '/hookah', permanent: true },
+      { source: '/home', destination: '/', permanent: true },
+      { source: '/in-progress', destination: '/', permanent: true },
+      { source: '/subscriptions', destination: '/', permanent: true },
+      { source: '/comingsoon', destination: '/', permanent: true },
+      { source: '/certificates', destination: '/about-us', permanent: true },
+      { source: '/page/:num(\\d+)', destination: '/', permanent: true },
+      { source: '/category/juicy-bar-vape/:path+', destination: '/brands/juicy-bar', permanent: true },
+      { source: '/category/geek-bar-vape/:path+', destination: '/brands/geek-bar', permanent: true },
+      // ── Old WooCommerce categories with a closer match than /vapes ──
+      { source: '/product-category/coffee', destination: '/coffee-flavored-disposable-vapes', permanent: true },
+      { source: '/product-category/colombian-coffee-ice', destination: '/coffee-flavored-disposable-vapes', permanent: true },
+      { source: '/product-category/vape-juice', destination: '/vape-juice', permanent: true },
+      { source: '/product-category/pack-of-10', destination: '/bundles', permanent: true },
       {
         source: '/product-category/vapes:path*',
         destination: '/vapes',

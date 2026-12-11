@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { brandSlug } = await params;
   const seo = BRAND_SEO[brandSlug];
   const brand = await prisma.brand.findFirst({ where: { slug: brandSlug } });
-  if (!brand) return { title: "Brand Not Found" };
+  if (!brand) notFound(); // real 404 (metadata is blocking, see htmlLimitedBots)
 
   const title = seo?.metaTitle ?? `${brand.name} Vapes | GetSmoke`;
   const description =

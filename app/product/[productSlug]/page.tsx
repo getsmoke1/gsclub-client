@@ -10,7 +10,8 @@
  */
 import ProductPage from "@/components/ProductPage/ProductPage";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { resolveMissingProductRedirect } from "@/lib/missing-product-redirect";
 import { Product } from "@/types/product";
 import { getProductFromDB } from "@/lib/getProductFromDB";
 import { getFlavorProfile, generateFlavorFAQs } from "@/lib/flavorProfiles";
@@ -206,13 +207,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `https://getsmoke.com/product/${productSlug}`;
   const product = await getProductFromDB(productSlug);
 
-  if (!product) {
-    // Product not found - noindex so Google doesn't crawl soft-404 pages
-    return {
-      title: "Product Not Found | GetSmoke",
-      description: "This product is no longer available.",
-      robots: { index: false, follow: false },
-    };
+  if (!product || product.isArchived) {
+    // Deleted or archived product: 301 to the closest live page, otherwise a real 404.
+    // (Metadata is resolved before the response starts - see htmlLimitedBots in next.config.ts -
+    // so these set the HTTP status instead of rendering a 200 "Product Not Found" page.)
+    const target = await resolveMissingProductRedirect(productSlug, product);
+    if (target) permanentRedirect(target);
+    notFound();
   }
 
   const price = product.currentPrice.toFixed(2);
@@ -261,7 +262,9 @@ const page = async ({ params }: Props) => {
   const { productSlug } = await params;
   const product = await getProductFromDB(productSlug);
 
-  if (!product) {
+  if (!product || product.isArchived) {
+    const target = await resolveMissingProductRedirect(productSlug, product);
+    if (target) permanentRedirect(target);
     notFound();
   }
 

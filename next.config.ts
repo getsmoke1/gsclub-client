@@ -111,6 +111,7 @@ const nextConfig: NextConfig = {
       { source: '/shipping-and-returns/', destination: '/shipping-policy', permanent: true },
       { source: '/privacy', destination: '/privacy-policy', permanent: true },
       { source: '/privacy/', destination: '/privacy-policy', permanent: true },
+      { source: '/product-tag/:tag(fasta|pillow-talk|nuubez)/:rest*', destination: '/vapes', permanent: true },
       {
         source: '/product-tag/:brand*',
         destination: '/brands/:brand',
@@ -144,7 +145,6 @@ const nextConfig: NextConfig = {
       { source: '/:prefix(brands|category)/:old(flum-vape|flum-vapes|flum-pebble-vapes)/:rest*', destination: '/brands/flum-pebble', permanent: true },
       { source: '/:prefix(brands|category)/:old(tyson-vape|tyson-2-0-vape|tyson-2\\.0|tyson-heavyweight)/:rest*', destination: '/brands/tyson-2-0', permanent: true },
       { source: '/:prefix(brands|category)/:old(pillow-talk-vape|ria-vape|nuubez-vape|selling-vape|top-5-vapes)/:rest*', destination: '/vapes', permanent: true },
-      { source: '/product-tag/:tag(fasta|pillow-talk|nuubez)/:rest*', destination: '/vapes', permanent: true },
       { source: '/category/juicy-bar-vape/:path+', destination: '/brands/juicy-bar', permanent: true },
       { source: '/category/geek-bar-vape/:path+', destination: '/brands/geek-bar', permanent: true },
       // ── Old WooCommerce categories with a closer match than /vapes ──

@@ -60,6 +60,14 @@ export async function resolveMissingProductRedirect(
       }
     }
     if (best) return `/brands/${best}`;
+
+    // 4. Discontinued lines whose old slugs carry no brand name
+    const KEYWORDS: [RegExp, string][] = [
+      [/(^|-)(2-0-heavyweight|heavyweight|tyson|2-0-legend)(-|$)/, "/brands/tyson-2-0"],
+      [/(^|-)(nuubez|fasta-burrst|pillow-talk|mystery-box)(-|$)/, "/vapes"],
+      [/(^|-)(mfu|shisha)(-|$)/, "/hookah"],
+    ];
+    for (const [re, target] of KEYWORDS) if (re.test(slug)) return target;
   } catch (err) {
     console.error(`[resolveMissingProductRedirect] failed for "${slug}":`, err);
   }

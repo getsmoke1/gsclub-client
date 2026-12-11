@@ -126,6 +126,7 @@ module.exports = {
       { loc: "/models/raz-vue-70k-pod-70000-puffs", priority: 0.8, changefreq: "weekly" },
       { loc: "/models/raz-ryl-vue-70k-kit-70000-puffs", priority: 0.8, changefreq: "weekly" },
       { loc: "/models/raz-ryl-vue-70k-pod-70000-puffs", priority: 0.8, changefreq: "weekly" },
+      { loc: "/models/raz-rx-50k-50000-puffs", priority: 0.8, changefreq: "weekly" },
       { loc: "/models/geek-bar-x-lite-50000-puffs", priority: 0.8, changefreq: "weekly" },
       { loc: "/models/geek-bar-clr-50000-puffs", priority: 0.8, changefreq: "weekly" },
       { loc: "/models/geek-bar-mate-60k-kit-60000-puffs", priority: 0.8, changefreq: "weekly" },

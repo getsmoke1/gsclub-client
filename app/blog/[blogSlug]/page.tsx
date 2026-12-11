@@ -6,7 +6,7 @@ import { r2src } from "@/lib/r2-image";
 import { getSEOData } from "@/lib/seo";
 import { Article } from "@/types/article";
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, unstable_rethrow } from "next/navigation";
 import React from "react";
 // Plain <script> tags used for JSON-LD (next/script puts schemas in RSC payload)
 
@@ -33,10 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
 
     if (!article) {
-      return {
-        title: "Blog Article Not Found",
-        description: "The requested blog article could not be found.",
-      };
+      notFound(); // real 404 instead of a 200 "Blog Article Not Found" page
     }
 
     // Fetch SEO data for the specific slug
@@ -140,6 +137,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     return metadata;
   } catch (error) {
+    unstable_rethrow(error); // let notFound() through
     console.error("Failed to generate metadata:", error);
     return {
       title: "Blog Article Not Found",
@@ -304,6 +302,7 @@ const page = async ({ params }: Props) => {
       </>
     );
   } catch (error) {
+    unstable_rethrow(error);
     console.error("Failed to fetch blog article:", error);
     return notFound();
   }

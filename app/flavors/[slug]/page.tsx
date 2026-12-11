@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 
   if (!page) {
-    return { title: "Flavor Not Found" };
+    notFound(); // real 404 instead of a 200 "Flavor Not Found" page
   }
 
   return {

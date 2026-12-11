@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <main className="max-w-4xl mx-auto px-4 py-10">
       <h1 className="text-3xl font-bold mb-6">Vape Shop Pennsylvania</h1>
-        <h1 className="text-3xl font-bold mb-4 mt-6">Vape Shop Pennsylvania</h1>
+        <h2 className="text-3xl font-bold mb-4 mt-6">Vape Shop Pennsylvania</h2>
         <h2 className="text-2xl font-bold mb-3 mt-6">Rainbow Rain OVNS Dream</h2>
         <ul className="list-disc pl-6 mb-4 space-y-1">
           <li><strong>Rated 0</strong><Link href="/product/rainbow-rain-ovns-dream/" className="text-purple-600 hover:underline">out of 5

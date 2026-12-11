@@ -46,7 +46,9 @@ function buildProductSchema(product: Product, slug: string) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    description: product.detailDescription || productDescription,
+    description: product.detailDescription
+      ? product.detailDescription.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/\s+/g, " ").trim()
+      : productDescription,
     url: `https://getsmoke.com/product/${slug}`,
     brand: {
       "@type": "Brand",
@@ -216,7 +218,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const price = product.currentPrice.toFixed(2);
   const image = product.images?.[0]?.url;
   const inStock = product.stockStatus !== "OUTOFSTOCK";
-  const title = `${product.name} | GetSmoke`;
+  // Keep titles within ~60 chars so they are not cut off in search results
+  const title = `${product.name} | GetSmoke`.length > 60 ? product.name : `${product.name} | GetSmoke`;
   // Pick the largest puff count (products often have dual modes, e.g. 7500/15000)
   const puffCount = product.puffs && product.puffs.length > 0
     ? product.puffs.reduce((max: { name: string } | null, p: { name: string }) =>
@@ -225,13 +228,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const brandName = product.brand?.name ?? null;
   const nicotine = product.Nicotine?.name ?? "5%";
   // Build a rich 150-160 char meta description
-  let description = `Buy ${product.name} for $${price} at GetSmoke.`;
-  if (puffCount) description += ` ${puffCount} puffs,`;
-  description += ` ${nicotine} nicotine salt.`;
-  if (brandName) description += ` Authentic ${brandName} disposable vape.`;
-  description += ` ${inStock ? "In stock" : "Pre-order"} - fast US shipping. Ages 21+.`;
-  // Trim to 160 chars max
-  if (description.length > 160) description = description.slice(0, 157) + "...";
+  // Add whole phrases only while the text stays within 160 chars (no mid-word "..." cuts)
+  const puffNum = puffCount ? Number(String(puffCount).replace(/[^0-9]/g, "")) : NaN;
+  const puffText = puffCount ? `${Number.isFinite(puffNum) && puffNum > 0 ? puffNum.toLocaleString("en-US") : puffCount} puffs` : null;
+  const parts: string[] = [`Buy ${product.name} for $${price} at GetSmoke.`];
+  const optional: string[] = [];
+  optional.push(puffText ? `${puffText}, ${nicotine} nicotine salt.` : `${nicotine} nicotine salt.`);
+  if (brandName) optional.push(`Authentic ${brandName}.`);
+  optional.push(inStock ? "In stock, fast US shipping." : "Pre-order, fast US shipping.");
+  optional.push("Ages 21+.");
+  for (const part of optional) {
+    if ([...parts, part].join(" ").length <= 160) parts.push(part);
+  }
+  let description = parts.join(" ");
+  if (description.length > 160) description = `${product.name} at GetSmoke. ${inStock ? "In stock" : "Pre-order"}, fast US shipping. 21+.`.slice(0, 160);
 
   return {
     title,

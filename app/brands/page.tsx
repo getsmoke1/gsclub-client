@@ -62,7 +62,12 @@ export default async function BrandsPage() {
   return (
     <main className="w-11/12 mx-auto pt-8 pb-16 font-unbounded">
       <h1 className="font-bold text-2xl md:text-3xl mb-2">Brands</h1>
-      <p className="text-gray-500 text-sm mb-8">Shop by your favourite brand</p>
+      <p className="text-gray-500 text-sm mb-2">Shop by your favourite brand</p>
+      <p className="text-gray-600 text-sm mb-8 max-w-3xl">
+        GetSmoke carries authentic disposable vapes, pod kits and e-liquids from {activeBrands.length} brands,
+        including Geek Bar, RAZ, Lost Mary, HQD, Fume, Foger and Fifty Bar. Every brand page lists its current
+        models, puff counts and flavors in stock, with fast shipping across the US. Adults 21+ only.
+      </p>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {activeBrands.map((brand) => {

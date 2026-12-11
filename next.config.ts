@@ -137,6 +137,14 @@ const nextConfig: NextConfig = {
       { source: '/comingsoon', destination: '/', permanent: true },
       { source: '/certificates', destination: '/about-us', permanent: true },
       { source: '/page/:num(\\d+)', destination: '/', permanent: true },
+      // ── Old WordPress brand/category archives: /brands/hqd-vape, /category/raz-vapes/page/2 ──
+      { source: '/brands/:brand(adjust|al-fakher|beri|coconara|cookies|ebcreate|fume|fifty-bar|flum-pebble|foger|fumytech|geek-bar|hqd|juicy-bar|kado-bar|lost-art|lost-mary|ovns|olit|oxbar|rama|raz|viho|x-posed)-:suffix(vape|vapes)/:rest*', destination: '/brands/:brand', permanent: true },
+      { source: '/category/:brand(adjust|al-fakher|beri|coconara|cookies|ebcreate|fume|fifty-bar|flum-pebble|foger|fumytech|geek-bar|hqd|juicy-bar|kado-bar|lost-art|lost-mary|ovns|olit|oxbar|rama|raz|viho|x-posed)-:suffix(vape|vapes)/:rest*', destination: '/brands/:brand', permanent: true },
+      { source: '/:prefix(brands|category)/:old(geekbar|geekbar-vape|geekbar-vapes|geek-bar-vapes)/:rest*', destination: '/brands/geek-bar', permanent: true },
+      { source: '/:prefix(brands|category)/:old(flum-vape|flum-vapes|flum-pebble-vapes)/:rest*', destination: '/brands/flum-pebble', permanent: true },
+      { source: '/:prefix(brands|category)/:old(tyson-vape|tyson-2-0-vape|tyson-2\\.0|tyson-heavyweight)/:rest*', destination: '/brands/tyson-2-0', permanent: true },
+      { source: '/:prefix(brands|category)/:old(pillow-talk-vape|ria-vape|nuubez-vape|selling-vape|top-5-vapes)/:rest*', destination: '/vapes', permanent: true },
+      { source: '/product-tag/:tag(fasta|pillow-talk|nuubez)/:rest*', destination: '/vapes', permanent: true },
       { source: '/category/juicy-bar-vape/:path+', destination: '/brands/juicy-bar', permanent: true },
       { source: '/category/geek-bar-vape/:path+', destination: '/brands/geek-bar', permanent: true },
       // ── Old WooCommerce categories with a closer match than /vapes ──

@@ -18,7 +18,7 @@ type Props = { params: Promise<{ modelSlug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { modelSlug } = await params;
   const model = getModelBySlug(modelSlug);
-  if (!model) return {};
+  if (!model) notFound(); // real 404 for unknown model slugs
   const canonicalUrl = `${SITE_URL}/models/${modelSlug}`;
   // Build keyword-rich title and description using model-specific data
   const priceStr = model.price ? `$${model.price}` : "";

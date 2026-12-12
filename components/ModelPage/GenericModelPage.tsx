@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { getBrandFlavorPagesForBrand, brandFlavorPath } from "@/lib/brand-flavor-pages";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import useCart from "@/hooks/useCart";
@@ -601,22 +600,6 @@ export default function GenericModelPage({ modelSlug }: { modelSlug: string }) {
               disposable vape collection
             </Link>.
           </p>
-        )}
-        {model.brandSlug && getBrandFlavorPagesForBrand(model.brandSlug).length > 0 && (
-          <div className="mt-6">
-            <h3 className="font-semibold text-base mb-3">Popular {model.brand} Flavors</h3>
-            <div className="flex flex-wrap gap-2">
-              {getBrandFlavorPagesForBrand(model.brandSlug).map((p) => (
-                <Link
-                  key={p.flavorSlug}
-                  href={brandFlavorPath(p)}
-                  className="border-2 border-black rounded-full px-3 py-1.5 text-xs font-bold hover:border-[#fe3500]"
-                >
-                  {p.brandName} {p.flavorName}
-                </Link>
-              ))}
-            </div>
-          </div>
         )}
       </section>
 

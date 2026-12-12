@@ -343,6 +343,12 @@ export default function HqdGoFlavorsReviewPage() {
         >
           Shop HQD Vapes
         </Link>
+        <p className="text-sm mt-4 opacity-90">
+          Shop by flavor:{" "}
+          <Link href="/brands/hqd/black-ice" className="underline font-semibold">HQD Black Ice</Link>
+          {" - every HQD device in Black Ice, or "}
+          <Link href="/brands/hqd/lush-ice" className="underline font-semibold">HQD Lush Ice</Link>.
+        </p>
       </section>
 
       {/* FAQ Section */}

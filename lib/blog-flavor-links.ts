@@ -131,18 +131,26 @@ export function pickFlavorPagesForArticle(html: string, title = "", limit = 8): 
     const pages = BRAND_FLAVOR_PAGES.filter((p) => p.brandSlug === main);
     return { heading: `Shop ${pages[0]?.brandName ?? ""} by Flavor`, pages: pages.slice(0, limit) };
   }
-  // Mixed or general article: one or two flavors from each brand.
+  // Mixed or general article: brands interleaved, starting at a different
+  // flavor for each article, so every landing page gets links.
   const perBrand = new Map<string, BrandFlavorPage[]>();
   for (const p of BRAND_FLAVOR_PAGES) {
     const list = perBrand.get(p.brandSlug) || [];
     list.push(p);
     perBrand.set(p.brandSlug, list);
   }
+  const interleaved: BrandFlavorPage[] = [];
+  const lists = Array.from(perBrand.values());
+  const longest = Math.max(...lists.map((l) => l.length));
+  for (let round = 0; round < longest; round++) {
+    for (const list of lists) if (list[round]) interleaved.push(list[round]);
+  }
+  let hash = 0;
+  for (const ch of title || html.slice(0, 200)) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  const start = hash % interleaved.length;
   const picked: BrandFlavorPage[] = [];
-  for (let round = 0; picked.length < limit && round < 5; round++) {
-    for (const list of Array.from(perBrand.values())) {
-      if (list[round] && picked.length < limit) picked.push(list[round]);
-    }
+  for (let i = 0; i < interleaved.length && picked.length < limit; i++) {
+    picked.push(interleaved[(start + i) % interleaved.length]);
   }
   return { heading: "Popular Vape Flavors", pages: picked };
 }

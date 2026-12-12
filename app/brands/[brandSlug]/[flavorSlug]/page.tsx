@@ -125,7 +125,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const parts = [
     products.length > 1
-      ? `Compare all ${products.length} ${name} vapes side by side: puffs, nicotine and price.`
+      ? `Compare ${products.length === 2 ? "both" : `all ${products.length}`} ${name} vapes side by side: puffs, nicotine and price.`
       : `${name} disposable vape at GetSmoke.`,
   ];
   if (Number.isFinite(minPrice)) parts.push(`From ${fmt(minPrice)}.`);
@@ -343,7 +343,7 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
                     <tr key={r.p.id} className="border-b border-gray-200">
                       <td className="py-2 pr-3 font-semibold">
                         <Link href={`/product/${r.p.slug}`} className="underline hover:text-[#fe3500]">
-                          {cfg.brandName} {r.model}
+                          {r.model.toLowerCase().startsWith(cfg.brandName.toLowerCase()) ? r.model : `${cfg.brandName} ${r.model}`}
                         </Link>
                       </td>
                       <td className="py-2 pr-3">{r.puffs.label}</td>

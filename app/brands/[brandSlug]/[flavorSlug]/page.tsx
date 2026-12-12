@@ -92,7 +92,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (products.length > 1) parts[0] += ` in ${products.length} devices`;
   parts[0] += ".";
   if (Number.isFinite(minPrice)) parts.push(`From $${minPrice.toFixed(2)}.`);
-  parts.push(inStock.length ? "In stock, fast US shipping." : "Fast US shipping.");
+  parts.push(inStock.length ? "In stock, fast US shipping." : "Pre-order available, fast US shipping.");
   parts.push("21+.");
   let description = "";
   for (const p of parts) if ((description + " " + p).trim().length <= 160) description = (description + " " + p).trim();
@@ -102,7 +102,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: url },
     // A page with nothing to buy is not worth showing in search
-    robots: inStock.length ? { index: true, follow: true } : { index: false, follow: true },
+    robots: { index: true, follow: true },
     openGraph: {
       title,
       description,
@@ -148,7 +148,7 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
       question: `Is ${name} in stock?`,
       answer: inStockModels.length
         ? `Yes. Right now ${name} is in stock for ${inStockModels.join(", ")}${minPrice !== null ? `, from $${minPrice.toFixed(2)}` : ""}. Orders ship fast across the USA.`
-        : `${name} is out of stock at the moment. Check back soon or browse other ${cfg.brandName} flavors.`,
+        : `${name} is available for pre-order right now. Place your order and we will ship it as soon as the next batch arrives; if it is delayed, we will offer you another flavor or store credit.`,
     },
     {
       question: `Who can buy ${name}?`,
@@ -217,7 +217,7 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
             {products.length > 1
               ? `${cfg.flavorName} in ${products.length} ${cfg.brandName} devices${minPrice !== null && maxPrice !== null ? `, $${minPrice.toFixed(2)}${maxPrice > minPrice ? `–$${maxPrice.toFixed(2)}` : ""}` : ""}.`
               : `${cfg.brandName} ${cfg.flavorName} disposable vape.`}{" "}
-            {inStock.length ? `${inStock.length} in stock with fast US shipping.` : "Currently out of stock."}
+            {inStock.length ? `${inStock.length} in stock with fast US shipping.` : "Available for pre-order."}
           </p>
         </section>
 

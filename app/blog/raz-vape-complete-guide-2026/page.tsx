@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getBrandFlavorPagesForBrand, brandFlavorPath } from "@/lib/brand-flavor-pages";
+
+const RAZ_FLAVOR_PAGES = getBrandFlavorPagesForBrand("raz");
+const razFlavorPage = (name: string) =>
+  RAZ_FLAVOR_PAGES.find((p) => p.flavorName.toLowerCase() === name.toLowerCase());
 
 export const metadata: Metadata = {
   title: "RAZ Vape Complete Guide 2026 - Instructions, Charging and Flavors | GetSmoke",
@@ -295,12 +300,35 @@ export default function RazVapeGuidePage() {
           GetSmoke stocks a rotating selection of RAZ vape flavors. Below are the most popular options based on customer orders. All flavors use salt nicotine at 5% strength.
         </p>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
-          {RAZ_FLAVORS.map((flavor, i) => (
-            <div key={i} className="bg-gray-50 rounded-xl p-3 text-sm text-center font-medium text-gray-700 border border-gray-100">
-              {flavor}
-            </div>
-          ))}
+          {RAZ_FLAVORS.map((flavor, i) => {
+            const page = razFlavorPage(flavor);
+            return page ? (
+              <Link
+                key={i}
+                href={brandFlavorPath(page)}
+                className="bg-gray-50 rounded-xl p-3 text-sm text-center font-medium text-gray-700 border border-gray-100 underline hover:bg-gray-100"
+              >
+                {flavor}
+              </Link>
+            ) : (
+              <div key={i} className="bg-gray-50 rounded-xl p-3 text-sm text-center font-medium text-gray-700 border border-gray-100">
+                {flavor}
+              </div>
+            );
+          })}
         </div>
+        <p className="text-sm text-gray-600 mb-4">
+          Shop RAZ by flavor:{" "}
+          {RAZ_FLAVOR_PAGES.map((p, i) => (
+            <span key={p.flavorSlug}>
+              {i > 0 && ", "}
+              <Link href={brandFlavorPath(p)} className="underline" style={{ color: "#fe3500" }}>
+                RAZ {p.flavorName}
+              </Link>
+            </span>
+          ))}
+          .
+        </p>
         <p className="text-sm text-gray-500">
           See the full list of in-stock RAZ flavors at{" "}
           <Link href="/brand/raz" className="underline" style={{ color: "#fe3500" }}>

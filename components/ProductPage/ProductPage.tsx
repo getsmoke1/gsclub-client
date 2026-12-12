@@ -20,6 +20,7 @@ import { FrequencyValue } from "@/lib/nmi";
 import Faq from "./Faq";
 import Link from "next/link";
 import { findModelForProduct } from "@/lib/models-config";
+import { searchStyleName } from "@/lib/product-search-name";
 import { useDeleteReview } from "./useReview";
 import { Edit, X } from "lucide-react";
 import StarRating from "../ui/StarRating";
@@ -130,11 +131,24 @@ const ProductPage = ({ productSlug, initialProduct, flavorProfile }: SingleProdu
                 <div className="w-full lg:w-[65%] py-3">
                     <div className="space-y-5">
                         {/* Product Name */}
-                        <h1 className="text-3xl font-semibold text-[#0C0B0B] leading-10">
-                            {resolvedProduct.brand.name} <br />
-                            {resolvedProduct.name} <br />
-                            {hasSingleFlavor && resolvedProduct.flavor?.name}
-                        </h1>
+                        {(() => {
+                            // H1 in the order people search: "RAZ Georgia Peach" / "LTX 25000"
+                            const sn = searchStyleName(resolvedProduct.name, resolvedProduct.brand?.name);
+                            return sn ? (
+                                <h1 className="text-3xl font-semibold text-[#0C0B0B] leading-10">
+                                    {sn.brand} {sn.flavor} <br />
+                                    {sn.model && (
+                                        <span className="text-2xl font-medium text-gray-700">{sn.brand} {sn.model}</span>
+                                    )}
+                                </h1>
+                            ) : (
+                                <h1 className="text-3xl font-semibold text-[#0C0B0B] leading-10">
+                                    {resolvedProduct.brand.name} <br />
+                                    {resolvedProduct.name} <br />
+                                    {hasSingleFlavor && resolvedProduct.flavor?.name}
+                                </h1>
+                            );
+                        })()}
 
                         {/* Stock Status Badge */}
                         {resolvedProduct.stockStatus === "OUTOFSTOCK" && (

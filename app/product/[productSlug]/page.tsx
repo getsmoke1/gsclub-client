@@ -15,6 +15,7 @@ import { resolveMissingProductRedirect } from "@/lib/missing-product-redirect";
 import { Product } from "@/types/product";
 import { getProductFromDB } from "@/lib/getProductFromDB";
 import { getFlavorProfile, generateFlavorFAQs } from "@/lib/flavorProfiles";
+import BrandFlavorLink from "@/components/BrandFlavor/BrandFlavorLink";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -292,6 +293,11 @@ const page = async ({ params }: Props) => {
         }}
       />
       <ProductPage productSlug={productSlug} initialProduct={product} flavorProfile={flavorProfile} />
+
+      <BrandFlavorLink
+        productName={product.name}
+        brandSlug={(product.brand as { slug?: string | null } | undefined)?.slug}
+      />
 
       {/* SSR Flavor Profile - visible to AI crawlers and search engines */}
       {flavorProfile && (

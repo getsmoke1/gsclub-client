@@ -16,6 +16,7 @@ import { Product } from "@/types/product";
 import { getProductFromDB } from "@/lib/getProductFromDB";
 import { getFlavorProfile, generateFlavorFAQs } from "@/lib/flavorProfiles";
 import BrandFlavorLink from "@/components/BrandFlavor/BrandFlavorLink";
+import { searchStyleName, searchStyleTitle } from "@/lib/product-search-name";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -220,8 +221,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const price = product.currentPrice.toFixed(2);
   const image = product.images?.[0]?.url;
   const inStock = product.stockStatus !== "OUTOFSTOCK";
-  // Keep titles within ~60 chars so they are not cut off in search results
-  const title = `${product.name} | GetSmoke`.length > 60 ? product.name : `${product.name} | GetSmoke`;
   // Pick the largest puff count (products often have dual modes, e.g. 7500/15000)
   const puffCount = product.puffs && product.puffs.length > 0
     ? product.puffs.reduce((max: { name: string } | null, p: { name: string }) =>
@@ -229,6 +228,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : null;
   const brandName = product.brand?.name ?? null;
   const nicotine = product.Nicotine?.name ?? "5%";
+  // Title in the order people search: "RAZ Georgia Peach LTX 25000 Puffs | GetSmoke"
+  // (kept within ~60 chars so it is not cut off in search results)
+  const searchName = searchStyleName(product.name, brandName);
+  const puffsForTitle = puffCount ? Number(String(puffCount).replace(/[^0-9]/g, "")) || null : null;
+  const title = searchName
+    ? searchStyleTitle(searchName, puffsForTitle)
+    : `${product.name} | GetSmoke`.length > 60 ? product.name : `${product.name} | GetSmoke`;
   // Build a rich 150-160 char meta description
   // Add whole phrases only while the text stays within 160 chars (no mid-word "..." cuts)
   const puffNum = puffCount ? Number(String(puffCount).replace(/[^0-9]/g, "")) : NaN;
@@ -250,7 +256,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: `${product.name} | GetSmoke`,
+      title,
       description,
       url: canonicalUrl,
       images: image ? [{ url: image, width: 800, height: 800, alt: product.name }] : [],

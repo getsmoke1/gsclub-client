@@ -217,6 +217,30 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
     ],
   },
   {
+    brandSlug: "fume",
+    brandName: "Fume",
+    flavorSlug: "miami-mint",
+    flavorName: "Miami Mint",
+    match: ["miami mint"],
+    keyword: "fume miami mint",
+    taste: [
+      "Fume Miami Mint is a sweet, smooth mint: cool peppermint softened with a light candy sweetness, so it feels refreshing without the harsh bite of a pure menthol.",
+      "It is one of the most popular Fume flavors, available in the Fume Pro, Fume Extra and Fume Infinity Plus.",
+    ],
+  },
+  {
+    brandSlug: "fume",
+    brandName: "Fume",
+    flavorSlug: "dubai-chocolate",
+    flavorName: "Dubai Chocolate",
+    match: ["dubai chocolate"],
+    keyword: "fume dubai chocolate",
+    taste: [
+      "Fume Dubai Chocolate is a dessert flavor inspired by the viral Dubai chocolate bar: rich milk chocolate with a nutty, pistachio-cream note and a soft sweet finish.",
+      "It is a newer Fume flavor that quickly became a favorite for vapers who like dessert profiles, available in the Fume Pro, Fume Extra and Fume Infinity Plus.",
+    ],
+  },
+  {
     brandSlug: "foger",
     brandName: "Foger",
     flavorSlug: "coffee",

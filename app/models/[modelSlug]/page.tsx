@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getModelBySlug } from "@/lib/models-config";
 import GenericModelPage from "@/components/ModelPage/GenericModelPage";
+import { getBrandFlavorPagesForBrand, brandFlavorPath } from "@/lib/brand-flavor-pages";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
 // Note: using plain <script> tags (not next/script) for JSON-LD so they render in initial HTML
@@ -225,6 +226,7 @@ export default async function ModelPage({ params }: Props) {
     `Available in ${flavorCount} carefully crafted flavors, the ${model.shortName} covers every palate. Top-rated flavors include ${topFlavorStr} - each delivering a bold, true-to-name taste throughout the life of the device.`,
     `GetSmoke ships the ${model.name} across the entire United States with adult signature required delivery. Orders over $89 qualify for free shipping. All products are sourced from authorized US distributors. Adults 21 and older only.`,
   ];
+  const flavorPages = model.brandSlug ? getBrandFlavorPagesForBrand(model.brandSlug) : [];
   const faqItems = faqSchema.mainEntity as Array<{ "@type": string; name: string; acceptedAnswer: { "@type": string; text: string } }>;
 
   return (
@@ -267,6 +269,22 @@ export default async function ModelPage({ params }: Props) {
         ))}
       </section>
       <GenericModelPage modelSlug={modelSlug} />
+      {flavorPages.length > 0 && (
+        <nav aria-label={`Popular ${model.brand} flavors`} className="w-11/12 mx-auto mb-14 font-unbounded">
+          <h2 className="font-bold text-xl mb-4">Popular {model.brand} Flavors</h2>
+          <div className="flex flex-wrap gap-2">
+            {flavorPages.map((p) => (
+              <a
+                key={p.flavorSlug}
+                href={brandFlavorPath(p)}
+                className="border-2 border-black rounded-full px-3 py-1.5 text-xs md:text-sm font-bold hover:border-[#fe3500]"
+              >
+                {p.brandName} {p.flavorName}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
     </>
   );
 }

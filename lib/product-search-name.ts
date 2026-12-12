@@ -36,13 +36,20 @@ export function searchStyleName(name: string, brandName?: string | null): Search
   const m = re.exec(name);
   if (!m || m.index === 0) return null;
 
-  const flavor = name
+  let flavor = name
     .slice(0, m.index)
     .replace(/[\s\-–—|:,+]+$/, "")
     .trim();
-  const model = name
-    .slice(m.index + m[0].length)
-    .replace(/\b(disposable\s+vapes?|disposable|vapes?|e-?cig(arette)?s?)\b/gi, "")
+  // "Georgia Peach - Geek Vape RAZ TN9000": flavor is the part before " - "
+  let prefix = "";
+  const dash = flavor.search(/\s[-–—]\s/);
+  if (dash > 0) {
+    prefix = flavor.slice(dash).replace(/^[\s\-–—]+/, "").trim();
+    flavor = flavor.slice(0, dash).trim();
+  }
+  const model = `${prefix} ${name.slice(m.index + m[0].length)}`
+    .replace(/\b(disposable\s+vapes?|disposable|e-?cig(arette)?s?)\b/gi, "")
+    .replace(/\s+vapes?\s*$/i, "")
     .replace(/\b(\d[\d,]*)\s*puffs\b/gi, "$1")
     .replace(/^[\s\-–—|:,]+|[\s\-–—|:,]+$/g, "")
     .replace(/\s+/g, " ")

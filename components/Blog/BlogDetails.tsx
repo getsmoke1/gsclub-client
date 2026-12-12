@@ -7,6 +7,8 @@ import { IoIosArrowBack, IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
 import { format } from 'date-fns';
 import { Article } from '@/types/article';
 import BlogShopSection from './BlogShopSection';
+import { linkifyBrandFlavors, pickFlavorPagesForArticle } from '@/lib/blog-flavor-links';
+import { brandFlavorPath } from '@/lib/brand-flavor-pages';
 
 interface ShopProduct {
   id: string;
@@ -41,6 +43,11 @@ const BlogDetails = ({ article, shopProducts, shopSectionTitle, shopModelSlug }:
       img.addEventListener('error', () => { img.style.display = 'none'; });
     });
   }, [article.description]);
+  // Internal links to brand+flavor pages (SEO)
+  const rawHtml = article.content || article.description || '';
+  const contentHtml = linkifyBrandFlavors(rawHtml, article.title);
+  const flavorBlock = pickFlavorPagesForArticle(rawHtml, article.title);
+
   const formattedDate = format(new Date(article.createdAt), 'MM/dd/yyyy');
 
   // Dynamic styles for the blog content
@@ -140,10 +147,29 @@ const BlogDetails = ({ article, shopProducts, shopSectionTitle, shopModelSlug }:
       <article className="mt-7">
         <div
           ref={contentRef}
-          dangerouslySetInnerHTML={{ __html: article.content || article.description }}
+          dangerouslySetInnerHTML={{ __html: contentHtml }}
           className={contentStyles}
         />
       </article>
+
+      {/* Shop by flavor: links to brand+flavor landing pages */}
+      {flavorBlock.pages.length > 0 && (
+        <nav aria-label={flavorBlock.heading} className="mt-10 rounded-2xl border border-gray-200 p-6">
+          <h2 className="text-xl font-bold mb-4">{flavorBlock.heading}</h2>
+          <ul className="flex flex-wrap gap-3">
+            {flavorBlock.pages.map((p) => (
+              <li key={brandFlavorPath(p)}>
+                <Link
+                  href={brandFlavorPath(p)}
+                  className="inline-block rounded-full border border-black px-4 py-2 text-sm font-semibold hover:bg-black hover:text-white transition-colors"
+                >
+                  {p.brandName} {p.flavorName}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       {/* FAQ Section */}
       {sortedFaqs.length > 0 && (

@@ -39,7 +39,12 @@ async function getFlavorProducts(cfg: BrandFlavorPage) {
       isArchived: false,
       OR: cfg.match.map((m) => ({ name: { startsWith: m, mode: "insensitive" as const } })),
     },
-    include: { images: { take: 1, orderBy: { position: "asc" } } },
+    include: {
+      images: { take: 1, orderBy: { position: "asc" } },
+      productPuffs: { include: { puffs: true } },
+      Nicotine: true,
+      Review: { where: { isApproved: true }, select: { rating: true } },
+    },
     orderBy: { name: "asc" },
   });
 
@@ -72,6 +77,35 @@ function modelLabel(productName: string, cfg: BrandFlavorPage) {
     .trim();
 }
 
+type FlavorProduct = Awaited<ReturnType<typeof getFlavorProducts>>["products"][number];
+
+/** Puff count of a product as a number (for sorting) and label. */
+function puffInfo(p: FlavorProduct) {
+  const raw = p.productPuffs?.[0]?.puffs?.name || "";
+  const n = Number(raw.replace(/[^0-9]/g, ""));
+  return { n: Number.isFinite(n) && n > 0 ? n : 0, label: n > 0 ? `${n.toLocaleString("en-US")}` : "-" };
+}
+
+function stockLabel(status?: string | null) {
+  if (status === "INSTOCK") return "In stock";
+  if (status === "PREORDER") return "Pre-order";
+  return "Pre-order";
+}
+
+const fmt = (n: number) => `$${n.toFixed(2)}`;
+
+function buildTitle(name: string, count: number, minPrice: number | null) {
+  const options = [
+    count > 1 && minPrice !== null ? `${name} Vape: ${count} Models From ${fmt(minPrice)} | GetSmoke` : "",
+    minPrice !== null ? `${name} Vape From ${fmt(minPrice)} | GetSmoke` : "",
+    count > 1 && minPrice !== null ? `${name}: ${count} Models From ${fmt(minPrice)}` : "",
+    minPrice !== null ? `${name} Vape From ${fmt(minPrice)}` : "",
+    `${name} Vape - All Models | GetSmoke`,
+    `${name} Vape - All Models`,
+  ].filter(Boolean);
+  return options.find((t) => t.length <= 60) || options[options.length - 1];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { brandSlug, flavorSlug } = await params;
   const cfg = getBrandFlavorPage(brandSlug, flavorSlug);
@@ -85,15 +119,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   );
 
   const url = `${SITE_URL}${brandFlavorPath(cfg)}`;
-  let title = `${cfg.brandName} ${cfg.flavorName} Vape - All Models | GetSmoke`;
-  if (title.length > 60) title = `${cfg.brandName} ${cfg.flavorName} Vape - All Models`;
+  const name = `${cfg.brandName} ${cfg.flavorName}`;
+  const title = buildTitle(name, products.length, Number.isFinite(minPrice) ? minPrice : null);
+  const maxPuffs = Math.max(0, ...products.map((p) => puffInfo(p).n));
 
-  const parts = [`Shop ${cfg.brandName} ${cfg.flavorName} at GetSmoke`];
-  if (products.length > 1) parts[0] += ` in ${products.length} devices`;
-  parts[0] += ".";
-  if (Number.isFinite(minPrice)) parts.push(`From $${minPrice.toFixed(2)}.`);
-  parts.push(inStock.length ? "In stock, fast US shipping." : "Pre-order available, fast US shipping.");
-  parts.push("21+.");
+  const parts = [
+    products.length > 1
+      ? `Compare all ${products.length} ${name} vapes side by side: puffs, nicotine and price.`
+      : `${name} disposable vape at GetSmoke.`,
+  ];
+  if (Number.isFinite(minPrice)) parts.push(`From ${fmt(minPrice)}.`);
+  if (maxPuffs > 0) parts.push(`Up to ${maxPuffs.toLocaleString("en-US")} puffs.`);
+  parts.push(inStock.length ? "In stock, fast US shipping." : "Pre-order now, fast US shipping.");
+  parts.push("21+ only.");
   let description = "";
   for (const p of parts) if ((description + " " + p).trim().length <= 160) description = (description + " " + p).trim();
 
@@ -101,7 +139,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: url },
-    // A page with nothing to buy is not worth showing in search
+    // Always indexable: out-of-stock flavors stay listed as pre-order
     robots: { index: true, follow: true },
     openGraph: {
       title,
@@ -131,6 +169,27 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
   const prices = (inStock.length ? inStock : products).map((p) => p.currentPrice);
   const minPrice = prices.length ? Math.min(...prices) : null;
   const maxPrice = prices.length ? Math.max(...prices) : null;
+  const updated = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const rows = products.map((p) => ({
+    p,
+    model: modelLabel(p.name, cfg) || p.name,
+    puffs: puffInfo(p),
+    nicotine: p.Nicotine?.name || "-",
+  }));
+  const cheapest = rows.length ? rows.reduce((a, b) => (b.p.currentPrice < a.p.currentPrice ? b : a)) : null;
+  const mostPuffs = rows.filter((r) => r.puffs.n > 0).sort((a, b) => b.puffs.n - a.puffs.n)[0] || null;
+  const ratings = products.flatMap((p) => p.Review.map((r) => r.rating));
+  const avgRating = ratings.length ? ratings.reduce((a, b) => a + b, 0) / ratings.length : null;
+  const quickAnswer = [
+    rows.length > 1
+      ? `${name} is available at GetSmoke in ${rows.length} devices: ${models.join(", ")}.`
+      : rows.length === 1
+        ? `${name} is available at GetSmoke as the ${rows[0].model}.`
+        : `${name} is not listed right now.`,
+    cheapest ? `The lowest price is ${fmt(cheapest.p.currentPrice)} (${cheapest.model}).` : "",
+    mostPuffs && rows.length > 1 ? `The most puffs: ${mostPuffs.model}, up to ${mostPuffs.puffs.label} puffs.` : "",
+    inStock.length ? `${inStock.length} of them are in stock and ship fast from the USA.` : "All of them can be pre-ordered now.",
+  ].filter(Boolean).join(" ");
   const siblings = getBrandFlavorPagesForBrand(cfg.brandSlug).filter((p) => p.flavorSlug !== cfg.flavorSlug);
 
   const faqs = [
@@ -144,6 +203,14 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
         ? `At GetSmoke, ${cfg.flavorName} is listed for these ${cfg.brandName} devices: ${models.join(", ")}.`
         : `${cfg.flavorName} is currently not listed for any ${cfg.brandName} device at GetSmoke.`,
     },
+    ...(rows.length > 1
+      ? [
+          {
+            question: `Which ${name} vape should I buy?`,
+            answer: `${cheapest ? `For the lowest price, the ${cheapest.model} at ${fmt(cheapest.p.currentPrice)}. ` : ""}${mostPuffs ? `For the longest-lasting device, the ${mostPuffs.model} with up to ${mostPuffs.puffs.label} puffs. ` : ""}All ${rows.length} devices are compared in the table on this page.`,
+          },
+        ]
+      : []),
     {
       question: `Is ${name} in stock?`,
       answer: inStockModels.length
@@ -174,11 +241,33 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
         name: `${name} disposable vapes`,
         url: pageUrl,
         numberOfItems: products.length,
-        itemListElement: products.map((p, i) => ({
+        itemListElement: rows.map((r, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          name: p.name,
-          url: `${SITE_URL}/product/${p.slug}`,
+          item: {
+            "@type": "Product",
+            name: r.p.name,
+            url: `${SITE_URL}/product/${r.p.slug}`,
+            ...(r.p.images[0]?.url ? { image: r.p.images[0].url } : {}),
+            brand: { "@type": "Brand", name: brand.name },
+            offers: {
+              "@type": "Offer",
+              price: r.p.currentPrice.toFixed(2),
+              priceCurrency: "USD",
+              availability:
+                r.p.stockStatus === "INSTOCK" ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
+              url: `${SITE_URL}/product/${r.p.slug}`,
+            },
+            ...(r.p.Review.length
+              ? {
+                  aggregateRating: {
+                    "@type": "AggregateRating",
+                    ratingValue: (r.p.Review.reduce((a, b) => a + b.rating, 0) / r.p.Review.length).toFixed(1),
+                    reviewCount: r.p.Review.length,
+                  },
+                }
+              : {}),
+          },
         })),
       }
     : null;
@@ -219,7 +308,55 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
               : `${cfg.brandName} ${cfg.flavorName} disposable vape.`}{" "}
             {inStock.length ? `${inStock.length} in stock with fast US shipping.` : "Available for pre-order."}
           </p>
+          {avgRating !== null && (
+            <p className="text-gray-300 text-xs mt-3">
+              Rated {avgRating.toFixed(1)}/5 by {ratings.length} GetSmoke customer{ratings.length > 1 ? "s" : ""}
+            </p>
+          )}
         </section>
+
+        <section className="w-11/12 max-w-4xl mx-auto mt-8">
+          <div className="rounded-2xl border-2 border-black p-5 md:p-6">
+            <p className="text-xs uppercase tracking-wide text-gray-500 mb-2">Quick answer · Updated {updated}</p>
+            <p className="text-sm md:text-base leading-relaxed text-gray-900">{quickAnswer}</p>
+          </div>
+        </section>
+
+        {rows.length > 1 && (
+          <section className="w-11/12 max-w-4xl mx-auto mt-10">
+            <h2 className="font-unbounded font-bold text-xl md:text-2xl mb-4 text-center">
+              {name} Vapes Compared
+            </h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs md:text-sm border-collapse">
+                <thead>
+                  <tr className="border-b-2 border-black">
+                    <th scope="col" className="py-2 pr-3">Device</th>
+                    <th scope="col" className="py-2 pr-3">Puffs</th>
+                    <th scope="col" className="py-2 pr-3">Nicotine</th>
+                    <th scope="col" className="py-2 pr-3">Price</th>
+                    <th scope="col" className="py-2">Availability</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r) => (
+                    <tr key={r.p.id} className="border-b border-gray-200">
+                      <td className="py-2 pr-3 font-semibold">
+                        <Link href={`/product/${r.p.slug}`} className="underline hover:text-[#fe3500]">
+                          {cfg.brandName} {r.model}
+                        </Link>
+                      </td>
+                      <td className="py-2 pr-3">{r.puffs.label}</td>
+                      <td className="py-2 pr-3">{r.nicotine}</td>
+                      <td className="py-2 pr-3">{fmt(r.p.currentPrice)}</td>
+                      <td className="py-2">{stockLabel(r.p.stockStatus)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
 
         <section className="w-11/12 mx-auto mt-10">
           <h2 className="font-unbounded font-bold text-2xl md:text-3xl mb-8 text-center">

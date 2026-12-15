@@ -2,6 +2,7 @@ export const revalidate = 3600;
 export const dynamicParams = false;
 
 import { prisma } from "@/lib/prisma";
+import { calcSubscriptionPrice, SUBSCRIPTION_FREQUENCIES } from "@/lib/nmi";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -93,6 +94,9 @@ function stockLabel(status?: string | null) {
 }
 
 const fmt = (n: number) => `$${n.toFixed(2)}`;
+/** "From" price shown in titles: lowest price with the best (weekly) subscription discount */
+const WEEKLY_DISCOUNT = SUBSCRIPTION_FREQUENCIES[0].discountPct;
+const subFrom = (n: number) => calcSubscriptionPrice(n, WEEKLY_DISCOUNT);
 
 function buildTitle(name: string, count: number, minPrice: number | null) {
   const options = [
@@ -120,7 +124,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const url = `${SITE_URL}${brandFlavorPath(cfg)}`;
   const name = `${cfg.brandName} ${cfg.flavorName}`;
-  const title = buildTitle(name, products.length, Number.isFinite(minPrice) ? minPrice : null);
+  const title = buildTitle(name, products.length, Number.isFinite(minPrice) ? subFrom(minPrice) : null);
   const maxPuffs = Math.max(0, ...products.map((p) => puffInfo(p).n));
 
   const parts = [
@@ -128,7 +132,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? `Compare ${products.length === 2 ? "both" : `all ${products.length}`} ${name} vapes side by side: puffs, nicotine and price.`
       : `${name} disposable vape at GetSmoke.`,
   ];
-  if (Number.isFinite(minPrice)) parts.push(`From ${fmt(minPrice)}.`);
+  if (Number.isFinite(minPrice)) parts.push(`From ${fmt(subFrom(minPrice))} with a weekly subscription (${WEEKLY_DISCOUNT}% off).`);
   if (maxPuffs > 0) parts.push(`Up to ${maxPuffs.toLocaleString("en-US")} puffs.`);
   parts.push(inStock.length ? "In stock, fast US shipping." : "Pre-order now, fast US shipping.");
   parts.push("21+ only.");
@@ -311,6 +315,11 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
               : `${cfg.brandName} ${cfg.flavorName} disposable vape.`}{" "}
             {inStock.length ? `${inStock.length} in stock with fast US shipping.` : "Available for pre-order."}
           </p>
+          {minPrice !== null && (
+            <p className="text-gray-300 text-xs mt-3">
+              Subscribe weekly and save {WEEKLY_DISCOUNT}%: from {fmt(subFrom(minPrice))} per device.
+            </p>
+          )}
           {avgRating !== null && (
             <p className="text-gray-300 text-xs mt-3">
               Rated {avgRating.toFixed(1)}/5 by {ratings.length} GetSmoke customer{ratings.length > 1 ? "s" : ""}

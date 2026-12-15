@@ -328,6 +328,902 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
       "It is one of the few coffee flavors among disposable vapes and appeals to people who want something other than fruit, candy or mint.",
     ],
   },
+  {
+    brandSlug: "geek-bar",
+    brandName: "Geek Bar",
+    flavorSlug: "watermelon-ice",
+    flavorName: "Watermelon Ice",
+    match: ["watermelon ice"],
+    keyword: "geek bar watermelon ice",
+    taste: [
+      "Geek Bar Watermelon Ice is a ripe, juicy watermelon flavor with a cold menthol finish. The melon tastes like cut fruit rather than candy, and the ice arrives on the exhale.",
+      "It is one of the most searched Geek Bar flavors because it is simple and easy to like: sweet, refreshing and not heavy, so it works from the first puff to the last.",
+    ],
+    guide: [
+      {
+        heading: "Who Geek Bar Watermelon Ice is for",
+        paragraphs: [
+          "Watermelon Ice is the safe pick if you want a fruit flavor that does not surprise you. The sweetness is natural-melon sweet, the cooling is moderate, and nothing sticks around in the aftertaste. It is a good first Geek Bar flavor and a good one to come back to.",
+          "If you want a sharper, colder hit, look at Geek Bar Stone Freeze. If you want the melon blended with another fruit, Blueberry Watermelon is the next step.",
+        ],
+      },
+      {
+        heading: "Choosing the right Geek Bar device in Watermelon Ice",
+        paragraphs: [
+          "The table above lists every Geek Bar device we carry in Watermelon Ice, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "blueberry-watermelon"], ["raz", "watermelon-ice"]],
+  },
+  {
+    brandSlug: "geek-bar",
+    brandName: "Geek Bar",
+    flavorSlug: "blue-razz-ice",
+    flavorName: "Blue Razz Ice",
+    match: ["blue razz ice"],
+    keyword: "geek bar blue razz ice",
+    taste: [
+      "Blue Razz Ice is the classic blue raspberry vape flavor: sweet, slightly tart candy-raspberry with a clean menthol chill behind it.",
+      "It is bold and sweet at the start and cooler toward the end, which makes it one of the most popular flavors in the Geek Bar range.",
+    ],
+    guide: [
+      {
+        heading: "Who Geek Bar Blue Razz Ice is for",
+        paragraphs: [
+          "Blue razz is the flavor most people picture when they think of a sweet-and-icy disposable. Geek Bar's version leans candy-like, with a tart edge that keeps it from getting syrupy. It suits anyone who likes bright, sweet flavors with a cold finish.",
+          "If you want less sugar and more cold, try a mint flavor. If you want blue raspberry with a different brand's twist, compare it with RAZ Blue Raz Ice.",
+        ],
+      },
+      {
+        heading: "Choosing the right Geek Bar device in Blue Razz Ice",
+        paragraphs: [
+          "The table above lists every Geek Bar device we carry in Blue Razz Ice, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["raz", "blue-raz-ice"], ["geek-bar", "triple-berry-ice"]],
+  },
+  {
+    brandSlug: "geek-bar",
+    brandName: "Geek Bar",
+    flavorSlug: "miami-mint",
+    flavorName: "Miami Mint",
+    match: ["miami mint"],
+    keyword: "geek bar miami mint",
+    taste: [
+      "Geek Bar Miami Mint is a straight mint flavor: cool spearmint-style mint with a smooth, slightly sweet finish and no fruit.",
+      "It is clean and refreshing, a good choice for people who want a menthol-leaning vape without a sugary taste.",
+    ],
+    guide: [
+      {
+        heading: "Who Geek Bar Miami Mint is for",
+        paragraphs: [
+          "Miami Mint is for vapers who want mint and nothing else. The cooling is steady rather than sharp, so it is easy to vape all day, and it has no fruit or candy notes to get tiring.",
+          "If you want mint with some fruit in it, look at the Ice flavors. If you want a cooler, more intense mint, Cool Mint is the stronger sibling.",
+        ],
+      },
+      {
+        heading: "Choosing the right Geek Bar device in Miami Mint",
+        paragraphs: [
+          "The table above lists every Geek Bar device we carry in Miami Mint, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "cool-mint"], ["fume", "miami-mint"]],
+  },
+  {
+    brandSlug: "geek-bar",
+    brandName: "Geek Bar",
+    flavorSlug: "cool-mint",
+    flavorName: "Cool Mint",
+    match: ["cool mint"],
+    keyword: "geek bar cool mint",
+    taste: [
+      "Geek Bar Cool Mint is a crisp peppermint-style flavor with a strong, fresh chill and almost no sweetness.",
+      "It is one of the coldest non-fruit flavors in the range and a go-to for people who like a sharp mint hit.",
+    ],
+    guide: [
+      {
+        heading: "Who Geek Bar Cool Mint is for",
+        paragraphs: [
+          "Cool Mint is the colder, drier option next to Miami Mint. The cooling is front and center, which suits people moving over from menthol cigarettes or anyone who finds fruit flavors too sweet.",
+          "If you want mint that is softer and slightly sweet, Miami Mint is the better match. For mint with fruit, try an Ice flavor.",
+        ],
+      },
+      {
+        heading: "Choosing the right Geek Bar device in Cool Mint",
+        paragraphs: [
+          "The table above lists every Geek Bar device we carry in Cool Mint, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "miami-mint"], ["fume", "mint-ice"]],
+  },
+  {
+    brandSlug: "geek-bar",
+    brandName: "Geek Bar",
+    flavorSlug: "sour-apple-ice",
+    flavorName: "Sour Apple Ice",
+    match: ["sour apple ice"],
+    keyword: "geek bar sour apple ice",
+    taste: [
+      "Sour Apple Ice tastes like a green apple candy: sharp, tart apple up front and a cool menthol finish.",
+      "The sourness gives it a lot of character, and the ice softens the tartness so it stays enjoyable puff after puff.",
+    ],
+    guide: [
+      {
+        heading: "Who Geek Bar Sour Apple Ice is for",
+        paragraphs: [
+          "Sour Apple Ice is for people who like their fruit tart. It is not sugary, the apple is crisp and green, and the cooling keeps it fresh.",
+          "If you want sour with berries instead of apple, look at Sour Gush or Sour Straws. For a sweeter apple-free choice, try Watermelon Ice.",
+        ],
+      },
+      {
+        heading: "Choosing the right Geek Bar device in Sour Apple Ice",
+        paragraphs: [
+          "The table above lists every Geek Bar device we carry in Sour Apple Ice, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "sour-gush"], ["geek-bar", "sour-straws"]],
+  },
+  {
+    brandSlug: "geek-bar",
+    brandName: "Geek Bar",
+    flavorSlug: "white-peach-raspberry",
+    flavorName: "White Peach Raspberry",
+    match: ["white peach raspberry"],
+    keyword: "geek bar white peach raspberry",
+    taste: [
+      "White Peach Raspberry blends soft white peach with sweet raspberry, a gentle, slightly floral fruit mix with no menthol.",
+      "The peach rounds off the raspberry's tartness, so the flavor stays smooth and easy to vape.",
+    ],
+    guide: [
+      {
+        heading: "Who Geek Bar White Peach Raspberry is for",
+        paragraphs: [
+          "This is the flavor to choose if you want fruit without ice. The peach is mellow, the raspberry adds a little tartness, and the whole thing tastes like a fruit drink.",
+          "If you want the same peach idea with some cold in it, try Peach Slush. For something sharper, look at the sour flavors.",
+        ],
+      },
+      {
+        heading: "Choosing the right Geek Bar device in White Peach Raspberry",
+        paragraphs: [
+          "The table above lists every Geek Bar device we carry in White Peach Raspberry, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["fume", "peach-ice"], ["geek-bar", "strawberry-banana"]],
+  },
+  {
+    brandSlug: "geek-bar",
+    brandName: "Geek Bar",
+    flavorSlug: "strawberry-banana",
+    flavorName: "Strawberry Banana",
+    match: ["strawberry banana"],
+    keyword: "geek bar strawberry banana",
+    taste: [
+      "Strawberry Banana is a sweet, smooth mix of ripe strawberry and creamy banana, like a fruit smoothie.",
+      "There is no menthol, so the flavor stays soft and dessert-like from the first puff to the last.",
+    ],
+    guide: [
+      {
+        heading: "Who Geek Bar Strawberry Banana is for",
+        paragraphs: [
+          "Strawberry Banana suits people who like sweet, rounded flavors with a bit of creaminess. It is the opposite of a sharp, icy flavor: mellow, fruity and easy.",
+          "If you want strawberry with some tartness, try Strawberry Lemonade. For strawberry with kiwi, look at the Strawberry Kiwi listings in our Geek Bar range.",
+        ],
+      },
+      {
+        heading: "Choosing the right Geek Bar device in Strawberry Banana",
+        paragraphs: [
+          "The table above lists every Geek Bar device we carry in Strawberry Banana, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "strawberry-lemonade"], ["fume", "strawberry-banana"]],
+  },
+  {
+    brandSlug: "geek-bar",
+    brandName: "Geek Bar",
+    flavorSlug: "mexico-mango",
+    flavorName: "Mexico Mango",
+    match: ["mexico mango"],
+    keyword: "geek bar mexico mango",
+    taste: [
+      "Mexico Mango is a ripe, sweet mango flavor with a tropical, slightly tangy edge.",
+      "It tastes like fresh mango rather than candy, and it works well for people who like tropical flavors without any cooling.",
+    ],
+    guide: [
+      {
+        heading: "Who Geek Bar Mexico Mango is for",
+        paragraphs: [
+          "Mango is a favorite for people who want a full, juicy fruit taste. Geek Bar's version is sweet with a little tang, and the lack of menthol lets the fruit come through clearly.",
+          "If you want more cold in your tropical flavor, look at the Ice flavors. For another mango option from a different brand, compare Fume Mango Tango.",
+        ],
+      },
+      {
+        heading: "Choosing the right Geek Bar device in Mexico Mango",
+        paragraphs: [
+          "The table above lists every Geek Bar device we carry in Mexico Mango, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["fume", "mango-tango"], ["geek-bar", "pink-lemonade"]],
+  },
+  {
+    brandSlug: "geek-bar",
+    brandName: "Geek Bar",
+    flavorSlug: "triple-berry-ice",
+    flavorName: "Triple Berry Ice",
+    match: ["triple berry ice"],
+    keyword: "geek bar triple berry ice",
+    taste: [
+      "Triple Berry Ice mixes three berries, in the style of strawberry, blueberry and raspberry, with a cold menthol finish.",
+      "The berries are sweet and slightly tart, and the ice keeps the mix from tasting heavy.",
+    ],
+    guide: [
+      {
+        heading: "Who Geek Bar Triple Berry Ice is for",
+        paragraphs: [
+          "If one berry is not enough, Triple Berry Ice gives you a blended berry taste with a clear cool-down. It is sweeter than Blue Razz Ice and rounder, with no single berry dominating.",
+          "For a sharper, more candy-like berry, try Blue Razz Ice. For a berry flavor without ice, Blueberry Jam is the softer option.",
+        ],
+      },
+      {
+        heading: "Choosing the right Geek Bar device in Triple Berry Ice",
+        paragraphs: [
+          "The table above lists every Geek Bar device we carry in Triple Berry Ice, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "blue-razz-ice"], ["raz", "blueberry-yummy"]],
+  },
+  {
+    brandSlug: "geek-bar",
+    brandName: "Geek Bar",
+    flavorSlug: "blueberry-watermelon",
+    flavorName: "Blueberry Watermelon",
+    match: ["blueberry watermelon"],
+    keyword: "geek bar blueberry watermelon",
+    taste: [
+      "Blueberry Watermelon pairs sweet blueberry with juicy watermelon, a fruity blend that is sweet and slightly cooling.",
+      "The two fruits balance each other: blueberry brings depth, watermelon keeps it fresh and light.",
+    ],
+    guide: [
+      {
+        heading: "Who Geek Bar Blueberry Watermelon is for",
+        paragraphs: [
+          "This is a good pick if plain watermelon feels too simple. The blueberry adds a darker, rounder note, so the flavor lasts longer on the palate.",
+          "Compare it with RAZ Blueberry Watermelon if you like the combination and want to see how another brand handles it, or step back to Watermelon Ice for the plain version.",
+        ],
+      },
+      {
+        heading: "Choosing the right Geek Bar device in Blueberry Watermelon",
+        paragraphs: [
+          "The table above lists every Geek Bar device we carry in Blueberry Watermelon, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["raz", "blueberry-watermelon"], ["geek-bar", "watermelon-ice"]],
+  },
+  {
+    brandSlug: "geek-bar",
+    brandName: "Geek Bar",
+    flavorSlug: "sour-straws",
+    flavorName: "Sour Straws",
+    match: ["sour straws"],
+    keyword: "geek bar sour straws",
+    taste: [
+      "Sour Straws recreates sour candy belts: sweet fruit coated in a tart, sugary sourness.",
+      "It is a playful candy flavor with a clear sour kick that fades into sweetness on the exhale.",
+    ],
+    guide: [
+      {
+        heading: "Who Geek Bar Sour Straws is for",
+        paragraphs: [
+          "Sour Straws is for people who grew up on sour candy. The sourness is up front and the sweetness follows, so each puff has a little contrast.",
+          "For a softer sour, try Sour Gush. For sour with a cold finish, Sour Apple Ice is a good alternative.",
+        ],
+      },
+      {
+        heading: "Choosing the right Geek Bar device in Sour Straws",
+        paragraphs: [
+          "The table above lists every Geek Bar device we carry in Sour Straws, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "sour-gush"], ["geek-bar", "sour-apple-ice"]],
+  },
+  {
+    brandSlug: "geek-bar",
+    brandName: "Geek Bar",
+    flavorSlug: "grape-slush",
+    flavorName: "Grape Slush",
+    match: ["grape slush"],
+    keyword: "geek bar grape slush",
+    taste: [
+      "Grape Slush tastes like a frozen grape drink: sweet purple grape with a light, icy chill.",
+      "The grape is rich and juicy, and the slush-style cooling makes it feel refreshing instead of heavy.",
+    ],
+    guide: [
+      {
+        heading: "Who Geek Bar Grape Slush is for",
+        paragraphs: [
+          "Grape flavors are a staple of disposable vapes, and the slush version adds just enough cold to keep it fresh. It is sweet, round and easy to like.",
+          "For a lighter, tangier fruit slush, try Peach Slush. For grape in a different style, compare Fume White Grape.",
+        ],
+      },
+      {
+        heading: "Choosing the right Geek Bar device in Grape Slush",
+        paragraphs: [
+          "The table above lists every Geek Bar device we carry in Grape Slush, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["raz", "white-grape-gush"], ["fume", "white-grape"]],
+  },
+  {
+    brandSlug: "raz",
+    brandName: "RAZ",
+    flavorSlug: "miami-mint",
+    flavorName: "Miami Mint",
+    match: ["miami mint"],
+    keyword: "raz miami mint",
+    taste: [
+      "RAZ Miami Mint is a cool, clean mint with a light sweetness and a smooth finish.",
+      "It is a no-fruit flavor for people who want a refreshing, easy mint from a high-puff RAZ device.",
+    ],
+    guide: [
+      {
+        heading: "Who RAZ Miami Mint is for",
+        paragraphs: [
+          "Miami Mint is RAZ's answer to the plain mint flavor. It stays cool without being harsh, and there are no extra fruit notes to compete with the mint.",
+          "If you want fruit with your cold, try RAZ Watermelon Ice. For the same mint idea from other brands, compare Geek Bar Miami Mint and Fume Miami Mint.",
+        ],
+      },
+      {
+        heading: "Choosing the right RAZ device in Miami Mint",
+        paragraphs: [
+          "The table above lists every RAZ device we carry in Miami Mint, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "miami-mint"], ["fume", "miami-mint"]],
+  },
+  {
+    brandSlug: "raz",
+    brandName: "RAZ",
+    flavorSlug: "hawaiian-punch",
+    flavorName: "Hawaiian Punch",
+    match: ["hawaiian punch"],
+    keyword: "raz hawaiian punch",
+    taste: [
+      "Hawaiian Punch is a mixed tropical fruit punch flavor: sweet, juicy and a little tangy, like a fruit drink.",
+      "It has no menthol, so the blended fruit stays in front.",
+    ],
+    guide: [
+      {
+        heading: "Who RAZ Hawaiian Punch is for",
+        paragraphs: [
+          "Hawaiian Punch is a sweet, party-style flavor. It is not tied to one fruit, so it tastes like a bright mix, which suits people who like juice-style vapes.",
+          "For something with more cold, try RAZ Watermelon Ice. For a tangier, more citrus-led option, look at Fume Texas Citrus Rush.",
+        ],
+      },
+      {
+        heading: "Choosing the right RAZ device in Hawaiian Punch",
+        paragraphs: [
+          "The table above lists every RAZ device we carry in Hawaiian Punch, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["raz", "watermelon-ice"], ["fume", "texas-citrus-rush"]],
+  },
+  {
+    brandSlug: "raz",
+    brandName: "RAZ",
+    flavorSlug: "blue-raz-ice",
+    flavorName: "Blue Raz Ice",
+    match: ["blue raz ice"],
+    keyword: "raz blue raz ice",
+    taste: [
+      "RAZ Blue Raz Ice is a blue raspberry flavor with sweet, tart berry and a cold menthol finish.",
+      "It follows the classic blue razz style, with RAZ's strong flavor delivery on a high-puff device.",
+    ],
+    guide: [
+      {
+        heading: "Who RAZ Blue Raz Ice is for",
+        paragraphs: [
+          "Blue Raz Ice is for fans of bright, sweet-and-icy flavors. The raspberry is candy-like with a tart edge, and the menthol keeps the finish clean.",
+          "For the same idea from Geek Bar, see Blue Razz Ice. For a deeper berry mix, look at RAZ Blueberry Yummy.",
+        ],
+      },
+      {
+        heading: "Choosing the right RAZ device in Blue Raz Ice",
+        paragraphs: [
+          "The table above lists every RAZ device we carry in Blue Raz Ice, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "blue-razz-ice"], ["raz", "blueberry-yummy"]],
+  },
+  {
+    brandSlug: "raz",
+    brandName: "RAZ",
+    flavorSlug: "dragon-straw-nana",
+    flavorName: "Dragon Straw Nana",
+    match: ["dragon straw nana"],
+    keyword: "raz dragon straw nana",
+    taste: [
+      "Dragon Straw Nana blends dragon fruit, strawberry and banana into a smooth, sweet tropical mix.",
+      "It is creamy and fruity with no menthol, a smoothie-style flavor.",
+    ],
+    guide: [
+      {
+        heading: "Who RAZ Dragon Straw Nana is for",
+        paragraphs: [
+          "Dragon Straw Nana is a flavor for people who want something less common than mint or ice. The dragon fruit is mild, the strawberry sweet and the banana adds body.",
+          "If you want a similar smoothie feel with simpler fruit, try Geek Bar Strawberry Banana. For a colder dragon fruit flavor, look at RAZ Iced Blue Dragon.",
+        ],
+      },
+      {
+        heading: "Choosing the right RAZ device in Dragon Straw Nana",
+        paragraphs: [
+          "The table above lists every RAZ device we carry in Dragon Straw Nana, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "strawberry-banana"], ["raz", "iced-blue-dragon"]],
+  },
+  {
+    brandSlug: "raz",
+    brandName: "RAZ",
+    flavorSlug: "blueberry-yummy",
+    flavorName: "Blueberry Yummy",
+    match: ["blueberry yummy"],
+    keyword: "raz blueberry yummy",
+    taste: [
+      "Blueberry Yummy is a sweet, dessert-style blueberry flavor, rich and rounded rather than sharp.",
+      "The berry tastes like blueberry candy or jam, with no menthol.",
+    ],
+    guide: [
+      {
+        heading: "Who RAZ Blueberry Yummy is for",
+        paragraphs: [
+          "Blueberry Yummy fits people who want a sweet, filling flavor. It is softer than Blue Raz Ice and has no cold finish, so the berry stays at the center.",
+          "For a cooler blueberry, try Blueberry Watermelon. For the Geek Bar take on blueberry sweetness, look at Blueberry Jam.",
+        ],
+      },
+      {
+        heading: "Choosing the right RAZ device in Blueberry Yummy",
+        paragraphs: [
+          "The table above lists every RAZ device we carry in Blueberry Yummy, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["raz", "blueberry-watermelon"], ["geek-bar", "triple-berry-ice"]],
+  },
+  {
+    brandSlug: "raz",
+    brandName: "RAZ",
+    flavorSlug: "white-grape-gush",
+    flavorName: "White Grape Gush",
+    match: ["white grape gush"],
+    keyword: "raz white grape gush",
+    taste: [
+      "White Grape Gush is a juicy, light white-grape flavor with a sweet, slightly crisp finish.",
+      "White grape is lighter and cleaner than purple grape, so it feels fresh and easy to vape.",
+    ],
+    guide: [
+      {
+        heading: "Who RAZ White Grape Gush is for",
+        paragraphs: [
+          "White Grape Gush is for people who like grape but find purple grape too heavy. It is sweet, crisp and fruity without a cooling hit.",
+          "For a similar light grape from Fume, compare White Grape. For a colder grape flavor, try Geek Bar Grape Slush.",
+        ],
+      },
+      {
+        heading: "Choosing the right RAZ device in White Grape Gush",
+        paragraphs: [
+          "The table above lists every RAZ device we carry in White Grape Gush, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["fume", "white-grape"], ["geek-bar", "grape-slush"]],
+  },
+  {
+    brandSlug: "raz",
+    brandName: "RAZ",
+    flavorSlug: "strawberry-peach-gush",
+    flavorName: "Strawberry Peach Gush",
+    match: ["strawberry peach gush"],
+    keyword: "raz strawberry peach gush",
+    taste: [
+      "Strawberry Peach Gush mixes sweet strawberry with soft peach into a juicy, candy-like fruit blend.",
+      "The peach smooths out the strawberry, so the flavor is sweet and round with no menthol.",
+    ],
+    guide: [
+      {
+        heading: "Who RAZ Strawberry Peach Gush is for",
+        paragraphs: [
+          "This flavor is a good fit for people who like fruit-cup and peach-ring style tastes. It is sweet and easy, with the two fruits sharing the spotlight.",
+          "For a peach flavor with ice, look at Fume Peach Ice. For the classic RAZ peach, see Georgia Peach.",
+        ],
+      },
+      {
+        heading: "Choosing the right RAZ device in Strawberry Peach Gush",
+        paragraphs: [
+          "The table above lists every RAZ device we carry in Strawberry Peach Gush, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["raz", "georgia-peach"], ["fume", "peach-ice"]],
+  },
+  {
+    brandSlug: "raz",
+    brandName: "RAZ",
+    flavorSlug: "strawberry-blast",
+    flavorName: "Strawberry Blast",
+    match: ["strawberry blast"],
+    keyword: "raz strawberry blast",
+    taste: [
+      "Strawberry Blast is a bold, sweet strawberry flavor with a juicy, candy-like profile.",
+      "It stays focused on strawberry, which makes it straightforward and satisfying.",
+    ],
+    guide: [
+      {
+        heading: "Who RAZ Strawberry Blast is for",
+        paragraphs: [
+          "Strawberry Blast is the pick if you want strawberry front and center. It is sweeter and more candy-style than a cream or dessert flavor.",
+          "For strawberry with a creamy dessert angle, look at RAZ Strawberry Shortcake. For strawberry in a blend, try Strawberry Peach Gush.",
+        ],
+      },
+      {
+        heading: "Choosing the right RAZ device in Strawberry Blast",
+        paragraphs: [
+          "The table above lists every RAZ device we carry in Strawberry Blast, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["raz", "strawberry-shortcake"], ["raz", "strawberry-peach-gush"]],
+  },
+  {
+    brandSlug: "fume",
+    brandName: "Fume",
+    flavorSlug: "white-grape",
+    flavorName: "White Grape",
+    match: ["white grape"],
+    keyword: "fume white grape",
+    taste: [
+      "Fume White Grape is a sweet, juicy white-grape flavor that tastes light and slightly crisp.",
+      "It has no menthol, so the grape stays smooth and clean.",
+    ],
+    guide: [
+      {
+        heading: "Who Fume White Grape is for",
+        paragraphs: [
+          "White Grape is a good all-day flavor for people who like grape without the heavy, jammy side. It is easy to vape and does not tire the palate.",
+          "For white grape from RAZ, see White Grape Gush. For an icy grape, try Geek Bar Grape Slush.",
+        ],
+      },
+      {
+        heading: "Choosing the right Fume device in White Grape",
+        paragraphs: [
+          "The table above lists every Fume device we carry in White Grape, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["raz", "white-grape-gush"], ["geek-bar", "grape-slush"]],
+  },
+  {
+    brandSlug: "fume",
+    brandName: "Fume",
+    flavorSlug: "texas-citrus-rush",
+    flavorName: "Texas Citrus Rush",
+    match: ["texas citrus rush"],
+    keyword: "fume texas citrus rush",
+    taste: [
+      "Texas Citrus Rush is a bright citrus mix, in the style of orange and grapefruit, with a sweet, tangy finish.",
+      "It tastes like a chilled citrus drink and stays lively from the first puff.",
+    ],
+    guide: [
+      {
+        heading: "Who Fume Texas Citrus Rush is for",
+        paragraphs: [
+          "Texas Citrus Rush is for people who prefer citrus to berries or candy. It is zesty, sweet and refreshing, with a light cool note.",
+          "For a lemon-led flavor, try Geek Bar Pink Lemonade. For a mixed tropical flavor, look at RAZ Hawaiian Punch.",
+        ],
+      },
+      {
+        heading: "Choosing the right Fume device in Texas Citrus Rush",
+        paragraphs: [
+          "The table above lists every Fume device we carry in Texas Citrus Rush, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "pink-lemonade"], ["raz", "hawaiian-punch"]],
+  },
+  {
+    brandSlug: "fume",
+    brandName: "Fume",
+    flavorSlug: "polar-ice",
+    flavorName: "Polar Ice",
+    match: ["polar ice"],
+    keyword: "fume polar ice",
+    taste: [
+      "Polar Ice is a strong, cold menthol flavor with a hint of sweetness, built around a very icy finish.",
+      "It is one of Fume's coldest options and works for people who want maximum chill.",
+    ],
+    guide: [
+      {
+        heading: "Who Fume Polar Ice is for",
+        paragraphs: [
+          "Polar Ice is for those who rate a flavor by how cold it feels. The menthol is strong and clean, with only light sweetness behind it.",
+          "For a milder mint, try Fume Mint Ice or Miami Mint. For ice with fruit, compare HQD Black Ice.",
+        ],
+      },
+      {
+        heading: "Choosing the right Fume device in Polar Ice",
+        paragraphs: [
+          "The table above lists every Fume device we carry in Polar Ice, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["fume", "mint-ice"], ["hqd", "black-ice"]],
+  },
+  {
+    brandSlug: "fume",
+    brandName: "Fume",
+    flavorSlug: "mango-tango",
+    flavorName: "Mango Tango",
+    match: ["mango tango"],
+    keyword: "fume mango tango",
+    taste: [
+      "Mango Tango is a sweet, ripe mango flavor with a tropical, slightly tangy finish.",
+      "It tastes like fresh mango and carries no menthol.",
+    ],
+    guide: [
+      {
+        heading: "Who Fume Mango Tango is for",
+        paragraphs: [
+          "Mango Tango suits fans of juicy tropical flavors. It is full and sweet, a good counterpart to the cooler Ice range.",
+          "For a mango from Geek Bar, try Mexico Mango. For a tropical mix, look at RAZ Hawaiian Punch.",
+        ],
+      },
+      {
+        heading: "Choosing the right Fume device in Mango Tango",
+        paragraphs: [
+          "The table above lists every Fume device we carry in Mango Tango, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "mexico-mango"], ["raz", "hawaiian-punch"]],
+  },
+  {
+    brandSlug: "fume",
+    brandName: "Fume",
+    flavorSlug: "black-ice",
+    flavorName: "Black Ice",
+    match: ["black ice"],
+    keyword: "fume black ice",
+    taste: [
+      "Fume Black Ice blends dark berries, in the style of blackcurrant and blackberry, with a deep menthol chill.",
+      "It is rich and slightly tart, with a strong cooling finish.",
+    ],
+    guide: [
+      {
+        heading: "Who Fume Black Ice is for",
+        paragraphs: [
+          "Black Ice is for people who want depth from their berry flavor and a serious chill. It is drier than candy-style berries.",
+          "For the HQD version of the flavor, see HQD Black Ice. For a lighter cold flavor, try Fume Mint Ice.",
+        ],
+      },
+      {
+        heading: "Choosing the right Fume device in Black Ice",
+        paragraphs: [
+          "The table above lists every Fume device we carry in Black Ice, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["hqd", "black-ice"], ["fume", "mint-ice"]],
+  },
+  {
+    brandSlug: "fume",
+    brandName: "Fume",
+    flavorSlug: "peach-ice",
+    flavorName: "Peach Ice",
+    match: ["peach ice"],
+    keyword: "fume peach ice",
+    taste: [
+      "Peach Ice is sweet, juicy peach with a cool menthol finish.",
+      "The peach tastes like ripe fruit, and the ice keeps the sweetness fresh.",
+    ],
+    guide: [
+      {
+        heading: "Who Fume Peach Ice is for",
+        paragraphs: [
+          "Peach Ice suits anyone who likes soft fruit flavors with a cold finish. It is smoother than citrus and less sharp than berry-ice flavors.",
+          "For a peach and strawberry blend, look at RAZ Strawberry Peach Gush. For peach with raspberry, try Geek Bar White Peach Raspberry.",
+        ],
+      },
+      {
+        heading: "Choosing the right Fume device in Peach Ice",
+        paragraphs: [
+          "The table above lists every Fume device we carry in Peach Ice, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["raz", "strawberry-peach-gush"], ["geek-bar", "white-peach-raspberry"]],
+  },
+  {
+    brandSlug: "fume",
+    brandName: "Fume",
+    flavorSlug: "strawberry-banana",
+    flavorName: "Strawberry Banana",
+    match: ["strawberry banana"],
+    keyword: "fume strawberry banana",
+    taste: [
+      "Fume Strawberry Banana is a sweet, creamy blend of strawberry and banana, like a fruit smoothie.",
+      "It has no menthol, so the flavor stays soft and rounded.",
+    ],
+    guide: [
+      {
+        heading: "Who Fume Strawberry Banana is for",
+        paragraphs: [
+          "Strawberry Banana is a comfort flavor for people who like sweet, mellow fruit. It is easy on the palate and good for long sessions.",
+          "For the Geek Bar version, see Strawberry Banana. For a similar smoothie style with dragon fruit, try RAZ Dragon Straw Nana.",
+        ],
+      },
+      {
+        heading: "Choosing the right Fume device in Strawberry Banana",
+        paragraphs: [
+          "The table above lists every Fume device we carry in Strawberry Banana, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "strawberry-banana"], ["raz", "dragon-straw-nana"]],
+  },
+  {
+    brandSlug: "hqd",
+    brandName: "HQD",
+    flavorSlug: "sour-apple-ice",
+    flavorName: "Sour Apple Ice",
+    match: ["sour apple ice"],
+    keyword: "hqd sour apple ice",
+    taste: [
+      "HQD Sour Apple Ice is a tart green-apple flavor with a clean menthol finish.",
+      "The sourness is clear but not harsh, and the ice rounds it off.",
+    ],
+    guide: [
+      {
+        heading: "Who HQD Sour Apple Ice is for",
+        paragraphs: [
+          "Sour Apple Ice is for people who like their fruit sharp. It is crisp rather than sweet and pairs the apple with steady cooling.",
+          "For the Geek Bar take on this flavor, see Sour Apple Ice. For a darker, colder HQD flavor, try Black Ice.",
+        ],
+      },
+      {
+        heading: "Choosing the right HQD device in Sour Apple Ice",
+        paragraphs: [
+          "The table above lists every HQD device we carry in Sour Apple Ice, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "sour-apple-ice"], ["hqd", "black-ice"]],
+  },
+  {
+    brandSlug: "hqd",
+    brandName: "HQD",
+    flavorSlug: "strawberry-lemonade",
+    flavorName: "Strawberry Lemonade",
+    match: ["strawberry lemonade"],
+    keyword: "hqd strawberry lemonade",
+    taste: [
+      "HQD Strawberry Lemonade combines sweet strawberry with tart lemonade, a bright, refreshing fruit mix.",
+      "The lemon keeps the strawberry from tasting heavy.",
+    ],
+    guide: [
+      {
+        heading: "Who HQD Strawberry Lemonade is for",
+        paragraphs: [
+          "This flavor suits people who like fruit drinks rather than candy. It is sweet at the start with a tart, citrus finish.",
+          "For the Geek Bar version, see Strawberry Lemonade. For another HQD option, look at Lush Ice.",
+        ],
+      },
+      {
+        heading: "Choosing the right HQD device in Strawberry Lemonade",
+        paragraphs: [
+          "The table above lists every HQD device we carry in Strawberry Lemonade, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "strawberry-lemonade"], ["hqd", "lush-ice"]],
+  },
+  {
+    brandSlug: "hqd",
+    brandName: "HQD",
+    flavorSlug: "blueberry-watermelon",
+    flavorName: "Blueberry Watermelon",
+    match: ["blueberry watermelon"],
+    keyword: "hqd blueberry watermelon",
+    taste: [
+      "HQD Blueberry Watermelon is a sweet blend of blueberry and juicy watermelon with a light cool finish.",
+      "The blueberry adds depth to the melon, so it tastes fuller than plain watermelon.",
+    ],
+    guide: [
+      {
+        heading: "Who HQD Blueberry Watermelon is for",
+        paragraphs: [
+          "Blueberry Watermelon is a good middle ground between a berry flavor and a melon flavor. It is sweet and easy, with no sharp edges.",
+          "To compare the same combination across brands, see Geek Bar and RAZ Blueberry Watermelon. For plain melon with ice, try HQD Lush Ice.",
+        ],
+      },
+      {
+        heading: "Choosing the right HQD device in Blueberry Watermelon",
+        paragraphs: [
+          "The table above lists every HQD device we carry in Blueberry Watermelon, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "blueberry-watermelon"], ["raz", "blueberry-watermelon"]],
+  },
+  {
+    brandSlug: "foger",
+    brandName: "Foger",
+    flavorSlug: "pink-lemonade",
+    flavorName: "Pink Lemonade",
+    match: ["pink lemonade"],
+    keyword: "foger pink lemonade",
+    taste: [
+      "Foger Pink Lemonade is a sweet-tart lemonade flavor with a soft berry note.",
+      "It tastes like a cold glass of pink lemonade, bright and refreshing.",
+    ],
+    guide: [
+      {
+        heading: "Who Foger Pink Lemonade is for",
+        paragraphs: [
+          "Pink Lemonade is an easy, summery flavor for people who like fruit drinks. The tartness keeps the sweetness in check, so it works for long sessions.",
+          "For the Geek Bar version, see Pink Lemonade. For a citrus-forward flavor, try Fume Texas Citrus Rush.",
+        ],
+      },
+      {
+        heading: "Choosing the right Foger device in Pink Lemonade",
+        paragraphs: [
+          "The table above lists every Foger device we carry in Pink Lemonade, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["geek-bar", "pink-lemonade"], ["fume", "texas-citrus-rush"]],
+  },
+  {
+    brandSlug: "foger",
+    brandName: "Foger",
+    flavorSlug: "strawberry-b-pop",
+    flavorName: "Strawberry B-Pop",
+    match: ["strawberry b-pop"],
+    keyword: "foger strawberry b-pop",
+    taste: [
+      "Strawberry B-Pop is a sweet strawberry candy flavor with a creamy, bubblegum-style finish.",
+      "It is a playful, dessert-like taste that is popular with fans of candy flavors.",
+    ],
+    guide: [
+      {
+        heading: "Who Foger Strawberry B-Pop is for",
+        paragraphs: [
+          "Strawberry B-Pop is for people who want a sweet, nostalgic flavor. The strawberry is rich and the finish is soft, with no cooling.",
+          "For a plain strawberry flavor, try RAZ Strawberry Blast. For strawberry with banana, look at Geek Bar Strawberry Banana.",
+        ],
+      },
+      {
+        heading: "Choosing the right Foger device in Strawberry B-Pop",
+        paragraphs: [
+          "The table above lists every Foger device we carry in Strawberry B-Pop, with puff count, nicotine strength and current price, and shows which ones are in stock or on pre-order. The flavor is built the same way across devices, so choose by puff count and price rather than by taste.",
+        ],
+      },
+    ],
+    related: [["raz", "strawberry-blast"], ["geek-bar", "strawberry-banana"]],
+  },
 ];
 
 export function getBrandFlavorPage(brandSlug: string, flavorSlug: string) {

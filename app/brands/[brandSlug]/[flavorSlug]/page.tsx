@@ -190,6 +190,9 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
     mostPuffs && rows.length > 1 ? `The most puffs: ${mostPuffs.model}, up to ${mostPuffs.puffs.label} puffs.` : "",
     inStock.length ? `${inStock.length} of them are in stock and ship fast from the USA.` : "All of them can be pre-ordered now.",
   ].filter(Boolean).join(" ");
+  const relatedPages = (cfg.related ?? [])
+    .map(([b, f]) => getBrandFlavorPage(b, f))
+    .filter((x): x is BrandFlavorPage => Boolean(x));
   const siblings = getBrandFlavorPagesForBrand(cfg.brandSlug).filter((p) => p.flavorSlug !== cfg.flavorSlug);
 
   const faqs = [
@@ -392,6 +395,34 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
             )}
           </div>
         </section>
+
+        {cfg.guide?.map((g) => (
+          <section key={g.heading} className="w-11/12 max-w-3xl mx-auto mt-12">
+            <h2 className="font-unbounded font-bold text-xl md:text-2xl mb-5 text-center">{g.heading}</h2>
+            <div className="space-y-4">
+              {g.paragraphs.map((para, i) => (
+                <p key={i} className="text-gray-700 text-sm md:text-base leading-relaxed">{para}</p>
+              ))}
+            </div>
+          </section>
+        ))}
+
+        {relatedPages.length > 0 && (
+          <section className="w-11/12 max-w-4xl mx-auto mt-12 text-center">
+            <h2 className="font-unbounded font-bold text-xl md:text-2xl mb-6">Similar Flavors to Try</h2>
+            <div className="flex flex-wrap justify-center gap-2">
+              {relatedPages.map((r) => (
+                <Link
+                  key={`${r.brandSlug}-${r.flavorSlug}`}
+                  href={brandFlavorPath(r)}
+                  className="border-2 border-black rounded-full px-4 py-2 text-xs md:text-sm font-bold hover:border-[#fe3500]"
+                >
+                  {r.brandName} {r.flavorName}
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         {siblings.length > 0 && (
           <section className="w-11/12 max-w-4xl mx-auto mt-14 text-center">

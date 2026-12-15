@@ -199,6 +199,26 @@ export default async function BrandPage({ params }: Props) {
         )}
 
         {/* Product grid */}
+        {/* Popular flavors: brand + flavor pages */}
+        {brand.slug && getBrandFlavorPagesForBrand(brand.slug).length > 0 && (
+          <section className="w-11/12 max-w-4xl mx-auto mt-10 text-center">
+            <h2 className="font-unbounded font-bold text-2xl md:text-3xl mb-6">
+              Popular {brand.name} Flavors
+            </h2>
+            <div className="flex flex-wrap justify-center gap-2">
+              {getBrandFlavorPagesForBrand(brand.slug).map((f) => (
+                <Link
+                  key={f.flavorSlug}
+                  href={brandFlavorPath(f)}
+                  className="border-2 border-black rounded-full px-4 py-2 text-xs md:text-sm font-bold hover:border-[#fe3500]"
+                >
+                  {brand.name} {f.flavorName}
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section className="w-11/12 mx-auto mt-6">
           <h2 className="font-unbounded font-bold text-2xl md:text-3xl mb-8 text-center">
             {brand.name} Vape
@@ -219,26 +239,6 @@ export default async function BrandPage({ params }: Props) {
             </div>
           )}
         </section>
-
-        {/* Popular flavors: brand + flavor pages */}
-        {brand.slug && getBrandFlavorPagesForBrand(brand.slug).length > 0 && (
-          <section className="w-11/12 max-w-4xl mx-auto mt-14 text-center">
-            <h2 className="font-unbounded font-bold text-2xl md:text-3xl mb-6">
-              Popular {brand.name} Flavors
-            </h2>
-            <div className="flex flex-wrap justify-center gap-2">
-              {getBrandFlavorPagesForBrand(brand.slug).map((f) => (
-                <Link
-                  key={f.flavorSlug}
-                  href={brandFlavorPath(f)}
-                  className="border-2 border-black rounded-full px-4 py-2 text-xs md:text-sm font-bold hover:border-[#fe3500]"
-                >
-                  {brand.name} {f.flavorName}
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
 
         {/* Advantage / Features section */}
         <section className="w-11/12 mx-auto mt-16">

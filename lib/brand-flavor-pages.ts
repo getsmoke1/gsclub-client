@@ -25,6 +25,8 @@ export type BrandFlavorPage = {
   guide?: { heading: string; paragraphs: string[] }[];
   /** similar flavors on other brand pages: [brandSlug, flavorSlug] */
   related?: [string, string][];
+  /** pages we push with backlinks: shown first in link blocks */
+  priority?: boolean;
 };
 
 export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
@@ -46,6 +48,7 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
     flavorSlug: "white-gummy-ice",
     flavorName: "White Gummy Ice",
     match: ["white gummy ice", "white gummy"],
+    priority: true,
     keyword: "white gummy ice geek bar",
     taste: [
       "White Gummy Ice is Geek Bar's take on the white gummy bear: a soft pineapple-and-citrus candy flavor that is sweet without being sticky.",
@@ -110,6 +113,7 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
     flavorSlug: "black-ice",
     flavorName: "Black Ice",
     match: ["black ice"],
+    priority: true,
     keyword: "hqd black ice",
     taste: [
       "HQD Black Ice combines dark berries, close to blackcurrant and blackberry, with a deep menthol chill. It is one of HQD's best-selling flavors.",
@@ -151,6 +155,7 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
     flavorSlug: "night-crawler",
     flavorName: "Night Crawler",
     match: ["night crawler", "nightcrawler"],
+    priority: true,
     keyword: "raz night crawler",
     taste: [
       "RAZ Night Crawler is a sour gummy-worm candy flavor: mixed fruit with a sugar-sour coating, sweet first and tangy at the end.",
@@ -179,6 +184,7 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
     flavorSlug: "watermelon-ice",
     flavorName: "Watermelon Ice",
     match: ["watermelon ice"],
+    priority: true,
     keyword: "raz watermelon ice",
     taste: [
       "RAZ Watermelon Ice is ripe, juicy watermelon with a cool menthol finish, a simple flavor done cleanly.",
@@ -331,7 +337,9 @@ export function getBrandFlavorPage(brandSlug: string, flavorSlug: string) {
 }
 
 export function getBrandFlavorPagesForBrand(brandSlug: string) {
-  return BRAND_FLAVOR_PAGES.filter((p) => p.brandSlug === brandSlug);
+  // priority pages (the ones we build backlinks to) first, rest in original order
+  const all = BRAND_FLAVOR_PAGES.filter((p) => p.brandSlug === brandSlug);
+  return [...all.filter((p) => p.priority), ...all.filter((p) => !p.priority)];
 }
 
 /** Does a product name belong to this brand+flavor page? (name starts with the flavor) */

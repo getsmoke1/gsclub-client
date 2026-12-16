@@ -216,8 +216,11 @@ export async function POST(req: NextRequest) {
     const FREE_THRESHOLD = 89;
     const FLAT_RATE = 7.69;
     const clientShipping = shippingAmount ? parseFloat(shippingAmount) : FLAT_RATE;
-    const shippingCost = clientShipping === 0 && subtotal >= FREE_THRESHOLD ? 0 : Math.min(clientShipping, FLAT_RATE);
-    const insuranceCost = _insuranceAmount ? parseFloat(_insuranceAmount) : 0;
+    // TEMPORARY: owner test account pays item price only (no shipping/insurance). Remove after testing.
+    const OWNER_TEST_EMAIL = "dmitrywolf20@gmail.com";
+    const isOwnerTest = String(email).trim().toLowerCase() === OWNER_TEST_EMAIL;
+    const shippingCost = isOwnerTest ? 0 : (clientShipping === 0 && subtotal >= FREE_THRESHOLD ? 0 : Math.min(clientShipping, FLAT_RATE));
+    const insuranceCost = isOwnerTest ? 0 : (_insuranceAmount ? parseFloat(_insuranceAmount) : 0);
     const finalTotal = subtotal + shippingCost + insuranceCost;
 
     // Step 4: Create order in the database with isPaid = false

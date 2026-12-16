@@ -3,32 +3,10 @@ import { CartItem } from "@/types/cart";
 import { NextRequest, NextResponse } from "next/server";
 import { sendEmail, sendAgeVerifyEmail } from "@/lib/mail";
 import { orderConfirmationTemplate } from "@/emails/orderConfirmationTemplate";
+import { gate, recordDecline } from "@/lib/checkout-shield";
 import { SUBSCRIPTION_FREQUENCIES, FrequencyValue, getNextBillingDate, calcSubscriptionPrice } from "@/lib/nmi";
 
-// --- In-memory rate limiter (per IP, resets hourly) ---
-const ipAttempts = new Map<string, { count: number; resetAt: number }>();
-const RATE_LIMIT = 5;       // max checkout attempts per IP per hour
-const RATE_WINDOW = 60 * 60 * 1000; // 1 hour in ms
-
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const entry = ipAttempts.get(ip);
-  if (!entry || now > entry.resetAt) {
-    ipAttempts.set(ip, { count: 1, resetAt: now + RATE_WINDOW });
-    return true; // allowed
-  }
-  entry.count += 1;
-  if (entry.count > RATE_LIMIT) return false; // blocked
-  return true;
-}
-
 export async function POST(req: NextRequest) {
-  // Rate limit by IP
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
-  if (!checkRateLimit(ip)) {
-    return NextResponse.json({ success: false, message: "Too many checkout attempts. Please try again later." }, { status: 429 });
-  }
-
   try {
     const body = await req.json();
     const {
@@ -53,6 +31,10 @@ export async function POST(req: NextRequest) {
       // Subscription fields (optional)
       isSubscription,
       subscriptionFrequency,
+      // Checkout shield fields
+      shieldTicket,
+      shieldNonce,
+      hp,
     } = body;
 
     // Step 0: Geographic restriction check
@@ -90,6 +72,20 @@ export async function POST(req: NextRequest) {
 
     if (!items || !items.length) {
       return NextResponse.json({ success: false, message: "No items provided in cart" }, { status: 400 });
+    }
+
+    // Shield: stop card-testing bots BEFORE touching the DB user table or the payment gateway
+    const gateResult = await gate({
+      req,
+      email: String(email),
+      zip: String(shippingZipCode || ""),
+      shield: { ticket: shieldTicket, nonce: shieldNonce, hp },
+    });
+    if (!gateResult.ok) {
+      return NextResponse.json(
+        { success: false, message: gateResult.message, blocked: true },
+        { status: gateResult.status }
+      );
     }
 
     // Step 1: Check if the user exists -- guest ordering
@@ -478,6 +474,7 @@ export async function POST(req: NextRequest) {
     } else {
       // Payment failed - send admin notification and return error
       console.error("NMI Error:", responseData);
+      await recordDecline(req, String(shippingZipCode || "")).catch(() => {});
 
       try {
         const failedItems = orderItemsData.map((item: { productSnapshot: { name: string; currentPrice: number }; quantity: number; purchasePrice: number }) => ({

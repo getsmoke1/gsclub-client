@@ -150,6 +150,31 @@ const CheckoutPage = () => {
     }
   }, []);
 
+  // Checkout shield: signed ticket + small proof-of-work, solved in the background on page load
+  const shieldRef = useRef<{ ticket: string; nonce: string } | null>(null);
+  const hpRef = useRef<HTMLInputElement | null>(null);
+  const loadShield = useCallback(async () => {
+    try {
+      shieldRef.current = null;
+      const r = await fetch("/api/checkout/ticket", { cache: "no-store" });
+      const { ticket, zeros } = await r.json();
+      if (!ticket) return;
+      const prefix = "0".repeat(zeros || 4);
+      const enc = new TextEncoder();
+      let n = 0;
+      for (;;) {
+        const nonce = n.toString(36);
+        const buf = await crypto.subtle.digest("SHA-256", enc.encode(ticket + nonce));
+        const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        if (hex.startsWith(prefix)) { shieldRef.current = { ticket, nonce }; return; }
+        n++;
+        if (n % 2000 === 0) await new Promise((res) => setTimeout(res, 0)); // keep UI responsive
+        if (n > 5_000_000) return;
+      }
+    } catch { /* checkout will ask the user to refresh */ }
+  }, []);
+  useEffect(() => { loadShield(); }, [loadShield]);
+
   // Fetch products for display
   useEffect(() => {
     if (items.length === 0) { setProducts([]); return; }
@@ -291,6 +316,9 @@ const CheckoutPage = () => {
       const hasSubscription     = currentItems.some((i) => i.isSubscription);
       const subscriptionFreq    = currentItems.find((i) => i.subscriptionFrequency)?.subscriptionFrequency || null;
 
+      // wait (max 15s) for the background proof-of-work to finish
+      for (let i = 0; i < 75 && !shieldRef.current; i++) await new Promise((res) => setTimeout(res, 200));
+
       const response = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -316,10 +344,14 @@ const CheckoutPage = () => {
           billingZipCode: billingRef.current.zip,
           couponId: couponApplied?.couponId || null,
           couponDiscount: couponApplied?.discountAmount || 0,
+          shieldTicket: shieldRef.current?.ticket,
+          shieldNonce: shieldRef.current?.nonce,
+          hp: hpRef.current?.value || "",
         }),
       });
 
       const data = await response.json();
+      if (!data.success) { loadShield(); } // each ticket is single-use
       if (data.success) {
         toast.success("Payment successful!");
         // Store order data for GA4 purchase event on success page
@@ -369,6 +401,7 @@ const CheckoutPage = () => {
   // ── Render ───────────────────────────────────────────────────────────────────
   return (
     <main className="bg-white text-black pt-5 pb-20 min-h-screen">
+      <input ref={hpRef} type="text" name="website_url" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
       <Script
         src="https://secure.nmi.com/token/Collect.js"
         data-tokenization-key={process.env.NEXT_PUBLIC_NMI_TOKEN_KEY}

@@ -111,10 +111,17 @@ export function looksLikeBot(email: string, s: ShieldInput): string | null {
 async function isReturningCustomer(email: string): Promise<boolean> {
   if (!email) return false;
   const e = email.toLowerCase();
-  const paid = await prisma.order.count({ where: { userEmail: e, isPaid: true } });
-  if (paid > 0) return true;
-  const hist = await prisma.historicalCustomer.findFirst({ where: { email: e } });
-  return !!hist;
+  try {
+    const paid = await prisma.order.count({ where: { userEmail: e, isPaid: true } });
+    if (paid > 0) return true;
+  } catch { /* ignore */ }
+  try {
+    // Some legacy rows have createdAt = null, which makes findFirst throw; use raw-safe select
+    const hist = await prisma.historicalCustomer.findFirst({ where: { email: e }, select: { id: true } });
+    return !!hist;
+  } catch {
+    return false;
+  }
 }
 
 // ───────────────────────────── main gate ─────────────────────────────────────
@@ -126,7 +133,7 @@ export type GateResult =
 /**
  * Run BEFORE creating the order and BEFORE calling the gateway.
  */
-export async function gate(opts: {
+async function gateInner(opts: {
   req: Request;
   email: string;
   zip: string;
@@ -187,4 +194,14 @@ export async function recordDecline(req: Request, zip: string) {
     zip ? incr(`sh:zipdecl1h:${h(zip)}:${bucket(3_600_000)}`) : Promise.resolve(0),
     incr(`sh:gdecl10:${bucket(600_000)}`),
   ]);
+}
+
+/** Fail-open wrapper: an internal shield error must never block a real customer. */
+export async function gate(opts: Parameters<typeof gateInner>[0]): Promise<GateResult> {
+  try {
+    return await gateInner(opts);
+  } catch (err) {
+    console.error("[SHIELD] internal error, failing open:", err);
+    return { ok: true, strict: false };
+  }
 }

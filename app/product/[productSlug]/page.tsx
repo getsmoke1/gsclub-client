@@ -8,6 +8,7 @@
  * Vercel runs in Singapore (sin1); fetch() to https://getsmoke.com went through
  * Cloudflare which blocked Singapore IPs, causing all product pages to 404.
  */
+import { juiceLineForProductName } from "@/lib/juice-lines";
 import ProductPage from "@/components/ProductPage/ProductPage";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -216,6 +217,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const target = await resolveMissingProductRedirect(productSlug, product);
     if (target) permanentRedirect(target);
     notFound();
+  }
+
+  // Vape-juice flavor x strength variants: the indexable page is the product line page.
+  const juiceLine = juiceLineForProductName(product.name);
+  if (juiceLine) {
+    const lineUrl = `https://getsmoke.com/vape-juice/${juiceLine.slug}`;
+    return {
+      title: `${product.name} | GetSmoke`,
+      alternates: { canonical: lineUrl },
+      robots: { index: false, follow: true },
+    };
   }
 
   const price = product.currentPrice.toFixed(2);

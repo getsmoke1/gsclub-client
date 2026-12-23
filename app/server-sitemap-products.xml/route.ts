@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { JUICE_LINES, juiceLineForProductName } from "@/lib/juice-lines";
 import { NextResponse } from "next/server";
 
 // Helper function to escape XML special characters
@@ -31,9 +32,11 @@ export async function GET() {
       },
     });
 
+    const visible = products.filter((p) => !juiceLineForProductName(p.name));
+    const liveLines = JUICE_LINES.filter((l) => products.some((p) => juiceLineForProductName(p.name)?.slug === l.slug));
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${products
+${visible
   .map(
     (product) => `
   <url>
@@ -49,6 +52,16 @@ ${products
     </image:image>`
         : ""
     }
+  </url>`
+  )
+  .join("")}${liveLines
+  .map(
+    (l) => `
+  <url>
+    <loc>https://getsmoke.com/vape-juice/${l.slug}</loc>
+    <lastmod>${new Date().toISOString()}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>`
   )
   .join("")}

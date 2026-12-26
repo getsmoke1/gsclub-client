@@ -90,6 +90,43 @@ function puffInfo(p: FlavorProduct) {
   return { n: Number.isFinite(n) && n > 0 ? n : 0, label: n > 0 ? `${n.toLocaleString("en-US")}` : "-" };
 }
 
+
+/** Other in-stock flavors on the same devices (shown as "Related products"). */
+async function getRelatedProducts(brandId: string, cfg: BrandFlavorPage, current: FlavorProduct[]) {
+  const labels = Array.from(new Set(current.map((p) => modelLabel(p.name, cfg)).filter((l) => l.length >= 2)));
+  if (!labels.length) return { labels, related: [] as FlavorProduct[] };
+  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const res = labels.map((l) => new RegExp(`(^|[^a-z0-9])${esc(l.toLowerCase())}([^a-z0-9]|$)`));
+  const candidates = await prisma.product.findMany({
+    where: {
+      brandId,
+      isArchived: false,
+      stockStatus: "INSTOCK",
+      id: { notIn: current.map((p) => p.id) },
+    },
+    include: {
+      images: { take: 1, orderBy: { position: "asc" } },
+      productPuffs: { include: { puffs: true } },
+      Nicotine: true,
+      Review: { where: { isApproved: true }, select: { rating: true } },
+    },
+    orderBy: { name: "asc" },
+  });
+  const seen = new Set<string>();
+  const related = candidates
+    .filter((p) => res.some((r) => r.test(p.name.toLowerCase())))
+    .filter((p) => !/pack\s*of\s*10/i.test(p.name))
+    .filter((p) => !cfg.match.some((m) => p.name.toLowerCase().startsWith(m)))
+    .filter((p) => {
+      const k = p.name.trim().toLowerCase();
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    })
+    .slice(0, 8);
+  return { labels, related: related as unknown as FlavorProduct[] };
+}
+
 function stockLabel(status?: string | null) {
   if (status === "INSTOCK") return "In stock";
   if (status === "PREORDER") return "Pre-order";
@@ -168,6 +205,7 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
 
   const { brand, products } = await getFlavorProducts(cfg);
   if (!brand) notFound();
+  const { labels: relatedLabels, related: relatedProducts } = await getRelatedProducts(brand.id, cfg, products);
 
   const name = `${cfg.brandName} ${cfg.flavorName}`;
   const inStock = products.filter((p) => p.stockStatus === "INSTOCK");
@@ -281,6 +319,18 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
         })),
       }
     : null;
+  const pageSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: `${name} Disposable Vapes`,
+    url: pageUrl,
+    description: quickAnswer,
+    dateModified: new Date().toISOString().slice(0, 10),
+    inLanguage: "en-US",
+    isPartOf: { "@type": "WebSite", name: "GetSmoke", url: SITE_URL },
+    about: { "@type": "Brand", name: brand.name },
+    publisher: { "@type": "Organization", name: "GetSmoke", url: SITE_URL },
+  };
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -297,6 +347,7 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
       {itemListSchema && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <main className="font-unbounded pb-16">
@@ -417,6 +468,24 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
             </div>
           )}
         </section>
+
+        {relatedProducts.length > 0 && (
+          <section className="w-11/12 mx-auto mt-14">
+            <h2 className="font-unbounded font-bold text-xl md:text-2xl mb-3 text-center">
+              Related Products: More {relatedLabels.slice(0, 2).join(" / ")} Flavors
+            </h2>
+            <p className="text-gray-600 text-sm text-center max-w-2xl mx-auto mb-8">
+              Other in-stock flavors on the same {relatedLabels.length > 1 ? "devices" : "device"} as {name}, if you want to compare or mix flavors in one order.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3 md:gap-5">
+              {relatedProducts.map((product) => (
+                <div key={product.id} className="w-[calc(50%-0.375rem)] md:w-[calc(33.333%-0.85rem)] lg:w-[calc(25%-0.95rem)]">
+                  <BrandProductCard product={product} />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="w-11/12 max-w-3xl mx-auto mt-14">
           <h2 className="font-unbounded font-bold text-2xl md:text-3xl mb-6 text-center">

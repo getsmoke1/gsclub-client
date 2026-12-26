@@ -24,7 +24,7 @@ export const BRAND_BLURBS: Record<string, { heading: string; paragraphs: string[
   raz: {
     heading: "About RAZ Vapes",
     paragraphs: [
-      "RAZ is a disposable-vape brand sold in fruit, candy and ice flavors. In our catalog the RAZ devices are listed with the Geek Raz name, for example the Geek Raz TN9000.",
+      "RAZ is a disposable-vape brand sold in fruit, candy and ice flavors. In our catalog the RAZ devices are listed with the Geek Raz name, for example the 9,000-puff Geek Raz TN9000.",
       "Open the RAZ brand page for every RAZ flavor we carry, or use the flavor pages linked below to compare one flavor across devices.",
     ],
   },

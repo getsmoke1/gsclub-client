@@ -96,7 +96,9 @@ async function getRelatedProducts(brandId: string, cfg: BrandFlavorPage, current
   const labels = Array.from(new Set(current.map((p) => modelLabel(p.name, cfg)).filter((l) => l.length >= 2)));
   if (!labels.length) return { labels, related: [] as FlavorProduct[] };
   const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const res = labels.map((l) => new RegExp(`(^|[^a-z0-9])${esc(l.toLowerCase())}([^a-z0-9]|$)`));
+  // also try the label without a leading maker word ("Geek Raz TN9000" -> "Raz TN9000")
+  const variants = Array.from(new Set(labels.flatMap((l) => [l, l.replace(/^(geek|geek vape)\s+/i, "")]))).filter((l) => l.length >= 2);
+  const res = variants.map((l) => new RegExp(`(^|[^a-z0-9])${esc(l.toLowerCase())}([^a-z0-9]|$)`));
   const candidates = await prisma.product.findMany({
     where: {
       brandId,

@@ -1415,7 +1415,7 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
     keyword: "raz triple berry ice",
     taste: [
       "RAZ Triple Berry Ice mixes three berries into one sweet, juicy flavor and finishes with a cold note, so it sits between a pure fruit flavor and a menthol one.",
-      "It is sold on the Geek Raz TN9000, a 9,000-puff device. Use the Buy section on this page for the current price and stock.",
+      "It is sold on the RAZ TN9000, a 9,000-puff device. Use the Buy section on this page for the current price and stock.",
     ],
     colors: ["#d946ef", "#3b82f6"],
     guide: [
@@ -1427,9 +1427,9 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
         ],
       },
       {
-        heading: "About the Geek Raz TN9000",
+        heading: "About the RAZ TN9000",
         paragraphs: [
-          "The TN9000 is the RAZ device this flavor is listed on, and in our catalog it is named \"Geek Raz TN9000\". It is rated at 9,000 puffs, which puts it between the small 5,000-puff disposables and the 25,000-puff devices. Open the product page for its current nicotine strength and price.",
+          "The TN9000 is the RAZ device this flavor is listed on. It is rated at 9,000 puffs, which puts it between the small 5,000-puff disposables and the 25,000-puff devices. Open the product page for its current nicotine strength and price.",
           "If you want to compare it with a berry flavor from another brand, the similar-flavor links below are a good place to start.",
         ],
       },

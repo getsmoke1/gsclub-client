@@ -1399,8 +1399,8 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
       {
         heading: "Fume Infinity or Fume Extra?",
         paragraphs: [
-          "The Fume Infinity is rated at 3,500 puffs and is the one currently in stock. The Fume Extra is rated at 1,500 puffs, costs less, and is available for pre-order. Both are 5% nicotine.",
-          "If you want the longer-lasting device, choose the Infinity. If you just want to try Cotton Candy for the lowest price, the Extra does that. Check the table for today's stock before you decide.",
+          "The Fume Infinity is the one currently in stock. The Fume Extra costs less and is available for pre-order. Both are 5% nicotine, and the table at the top of this page shows each device's puff rating.",
+          "If you want the larger device, choose the Infinity. If you just want to try Cotton Candy for the lowest price, the Extra does that. Check the table for today's stock before you decide.",
         ],
       },
     ],

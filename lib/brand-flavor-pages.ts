@@ -25,6 +25,8 @@ export type BrandFlavorPage = {
   guide?: { heading: string; paragraphs: string[] }[];
   /** similar flavors on other brand pages: [brandSlug, flavorSlug] */
   related?: [string, string][];
+  /** hero gradient colors [from, to] (hex) */
+  colors?: [string, string];
   /** pages we push with backlinks: shown first in link blocks */
   priority?: boolean;
 };
@@ -1232,8 +1234,25 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
     match: ["purple drank"],
     keyword: "hqd purple drank",
     taste: [
-      "HQD Purple Drank is a grape-style flavor sold under HQD's own name for it. It is a sweet, deep-purple fruit profile rather than a menthol or mint flavor.",
-      "It is listed in the 35,000-puff HQD Go, so it suits vapers who want a single long-lasting device in a bold fruit flavor. Check the table below for the models, puff counts and prices that are available now.",
+      "HQD Purple Drank is a sweet, deep-purple fruit flavor in the grape family. Think grape soda or grape candy, round and sugary, rather than a menthol or mint flavor.",
+      "It is currently sold in the HQD Go, a large-capacity rechargeable device rated at 35,000 puffs. Check the Buy section on this page for today's price and stock.",
+    ],
+    colors: ["#7c3aed", "#ec4899"],
+    guide: [
+      {
+        heading: "About HQD Purple Drank",
+        paragraphs: [
+          "Purple Drank is one of the flavors people search for by name, usually together with the brand: \"HQD Purple Drank\". We keep a dedicated page for it so you can see the device, price and stock in one place instead of scrolling through the whole HQD catalog.",
+          "If you like grape, berry and candy-style flavors, this is the HQD flavor to look at first. If you prefer something colder, HQD Black Ice is the menthol-style option from the same brand, and HQD Grape is a simpler, straight grape flavor in smaller devices.",
+        ],
+      },
+      {
+        heading: "Is the HQD Go right for you?",
+        paragraphs: [
+          "The HQD Go is built for people who want one device to last a long time. At 35,000 puffs it is the highest-capacity HQD device we sell, and it is rechargeable, so you are not limited by the battery before the e-liquid runs out.",
+          "The trade-off is price: a Go costs more up front than a 15,000-puff HQD Cuvie Glaze. If you only want to try the grape idea first, HQD Grape in the Cuvie Glaze is the cheaper way to start. Purple Drank on the Go makes more sense once you know you like the flavor.",
+        ],
+      },
     ],
     related: [["hqd", "black-ice"], ["hqd", "lush-ice"]],
   },
@@ -1245,8 +1264,25 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
     match: ["razz quake"],
     keyword: "hqd razz quake",
     taste: [
-      "HQD Razz Quake is a razz-style (raspberry) fruit flavor from HQD, in the same family as the blue razz flavors many disposable vapers already know.",
-      "It is sold in the 35,000-puff HQD Go. Use the comparison table below to see which HQD models carry it and what they cost today.",
+      "HQD Razz Quake is a razz-style (raspberry) fruit flavor from HQD, in the same family as the blue razz flavors many disposable vapers already know: sweet, a little tart, and fruity rather than minty.",
+      "It is sold in the HQD Go, a rechargeable device rated at 35,000 puffs. Use the Buy section on this page for the current price and stock.",
+    ],
+    colors: ["#e11d48", "#3b82f6"],
+    guide: [
+      {
+        heading: "About HQD Razz Quake",
+        paragraphs: [
+          "Razz Quake is an HQD flavor name, so it is easy to confuse with the RAZ brand. It is not a RAZ product: it comes from HQD and is sold on the HQD Go. If you are looking for the RAZ brand itself, see our RAZ flavor pages.",
+          "We keep this page separate from the main HQD category so that anyone searching for \"HQD Razz Quake\" lands on the exact device, price and stock, with a short explanation of what the flavor is.",
+        ],
+      },
+      {
+        heading: "Choosing a device for Razz Quake",
+        paragraphs: [
+          "Right now Razz Quake is listed on one device, the HQD Go. It is the largest-capacity HQD we carry, at 35,000 puffs, and it recharges, which makes it a fit for people who vape every day and do not want to reorder every week.",
+          "If you want a fruity HQD flavor in a lighter, cheaper device, look at HQD Beach Day or HQD Grape on the Cuvie Glaze (15,000 puffs). If you like razz flavors in general, our Geek Bar Blue Razz Ice page is the closest match from another brand.",
+        ],
+      },
     ],
     related: [["hqd", "black-ice"], ["geek-bar", "blue-razz-ice"]],
   },
@@ -1258,8 +1294,25 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
     match: ["beach day"],
     keyword: "hqd beach day",
     taste: [
-      "HQD Beach Day is one of the fruit-led flavors in the HQD Cuvie range, named for a warm, easy summer feel rather than a single fruit.",
-      "It is listed in the HQD Cuvie Glaze, a 15,000-puff device. The table below shows every HQD model that carries it, with current price and stock.",
+      "HQD Beach Day is a fruit-forward flavor from the HQD Cuvie line. It is a sweet, light, easy-drinking profile rather than a menthol or tobacco-style flavor.",
+      "It is listed on the HQD Cuvie Glaze, a 15,000-puff device. Use the Buy section on this page for the current price and stock.",
+    ],
+    colors: ["#06b6d4", "#f97316"],
+    guide: [
+      {
+        heading: "About HQD Beach Day",
+        paragraphs: [
+          "Beach Day is a flavor people usually search for together with the model name, as in \"HQD Beach Day\" or \"Beach Day Cuvie Glaze\". This page puts the device, price and stock for that exact flavor in one place.",
+          "Because Beach Day is a lighter fruit flavor, it works well for people who find stronger menthol flavors like HQD Black Ice too cold. To compare it with something similar, HQD Lush Ice and HQD Strawberry Lemonade are on the \"Similar Flavors\" list below.",
+        ],
+      },
+      {
+        heading: "About the HQD Cuvie Glaze",
+        paragraphs: [
+          "The Cuvie Glaze is a mid-capacity disposable rated at 15,000 puffs and 5% nicotine, priced well below the 35,000-puff HQD Go. For most people trying a new HQD flavor, it is the sensible middle: more puffs than the small Cuvie devices, without paying for a top-capacity model.",
+          "Beach Day is currently listed on this device only. If it sells out, the page stays up and shows it as available for pre-order, so you can still reserve it.",
+        ],
+      },
     ],
     related: [["hqd", "lush-ice"], ["hqd", "strawberry-lemonade"]],
   },
@@ -1274,6 +1327,23 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
       "HQD Grape is a straight grape flavor: sweet, ripe purple grape with no menthol and no blended fruit, in the style of grape candy and grape soda.",
       "It comes in several HQD devices, from the HQD Cuvie Glaze (15,000 puffs) to the HQD Everest (25,000 puffs). The table below lists the models, puff counts and prices.",
     ],
+    colors: ["#8b5cf6", "#3b82f6"],
+    guide: [
+      {
+        heading: "About HQD Grape",
+        paragraphs: [
+          "HQD Grape is the plain, no-extras version of the grape idea. If HQD Purple Drank sounds too sweet or you want something simpler, this is the HQD flavor to try. Because it comes in three different devices, it is also an easy way to compare HQD hardware with the flavor held constant.",
+          "People often search for this one as \"HQD Grapey\" or \"grapey vape\"; the product is listed under the name Grape.",
+        ],
+      },
+      {
+        heading: "Which HQD device for Grape?",
+        paragraphs: [
+          "The three devices differ mainly in puff count and price. The HQD Click and HQD Cuvie Glaze are both rated at 15,000 puffs and sit at the lower end of the price range. The HQD Everest is rated at 25,000 puffs, so it lasts roughly two thirds longer between purchases.",
+          "A simple rule: pick the Click or the Glaze if you want to try the flavor without spending much, and the Everest if you already know you like it and want fewer reorders. All three are 5% nicotine. Stock changes, so check the table at the top of this page for what is available today and what is on pre-order.",
+        ],
+      },
+    ],
     related: [["hqd", "blueberry-watermelon"], ["hqd", "black-ice"]],
   },
   {
@@ -1284,8 +1354,25 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
     match: ["banana taffy freeze", "banana taffy"],
     keyword: "geek bar banana taffy freeze",
     taste: [
-      "Geek Bar Banana Taffy Freeze is a chewy banana-candy flavor with a cold finish: sweet, soft banana taffy first, then a freeze note on the exhale.",
-      "It is sold in Geek Bar's large 50,000-puff devices, including the Pulse X2 and X Lite. Compare the models, puff counts and prices in the table below.",
+      "Geek Bar Banana Taffy Freeze is a chewy banana-candy flavor with a cold finish: sweet, soft banana first, then a cooling note on the exhale.",
+      "It is sold in several Geek Bar devices, including the Geek Bar X Lite 50K, the Pulse X2 and the Pulse X. The comparison table on this page shows puffs, price and stock for each.",
+    ],
+    colors: ["#facc15", "#38bdf8"],
+    guide: [
+      {
+        heading: "About Geek Bar Banana Taffy Freeze",
+        paragraphs: [
+          "Banana Taffy Freeze is the Geek Bar flavor for people who like candy-style banana rather than fresh fruit. The \"Freeze\" in the name refers to the cooling finish; if you want banana without the cold, look at Geek Bar Strawberry Banana instead.",
+          "We keep a page for it because people search for the exact name, usually with the brand in front, and expect to see which Geek Bar devices carry it and what they cost.",
+        ],
+      },
+      {
+        heading: "Which Geek Bar device?",
+        paragraphs: [
+          "The Geek Bar X Lite 50K is rated at 50,000 puffs and is the lowest-priced option on this page, which makes it the best value per puff. The Geek Bar Pulse X is rated at 15,000 puffs, and the Pulse X2 is the newer Pulse model, priced higher.",
+          "If price per puff matters most, start with the X Lite 50K. If you want the Pulse line specifically, compare the Pulse X and Pulse X2 in the table. Availability changes, and anything out of stock is shown as pre-order rather than removed.",
+        ],
+      },
     ],
     related: [["geek-bar", "strawberry-banana"], ["geek-bar", "white-gummy-ice"]],
   },
@@ -1300,6 +1387,23 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
       "Fume Cotton Candy tastes like spun sugar from a fair: light, sweet and a little floral, with no menthol and no sharpness.",
       "It is an easy flavor for people who like sweets, and it is sold across several Fume devices. The table below shows the models, puff counts and current prices.",
     ],
+    colors: ["#f472b6", "#22d3ee"],
+    guide: [
+      {
+        heading: "About Fume Cotton Candy",
+        paragraphs: [
+          "Cotton Candy is a classic sweet flavor and one of the more searched Fume names, often typed as \"cotton candy fume\" or \"fume cotton candy\". It is a pure sweet profile: no menthol, no sharp edges, nothing sour.",
+          "That makes it a good starting point for anyone new to Fume, and a good alternative if you find stronger flavors like Fume Mint Ice too cold.",
+        ],
+      },
+      {
+        heading: "Fume Infinity or Fume Extra?",
+        paragraphs: [
+          "The Fume Infinity is rated at 3,500 puffs and is the one currently in stock. The Fume Extra is rated at 1,500 puffs, costs less, and is available for pre-order. Both are 5% nicotine.",
+          "If you want the longer-lasting device, choose the Infinity. If you just want to try Cotton Candy for the lowest price, the Extra does that. Check the table for today's stock before you decide.",
+        ],
+      },
+    ],
     related: [["fume", "white-grape"], ["fume", "strawberry-banana"]],
   },
   {
@@ -1310,8 +1414,25 @@ export const BRAND_FLAVOR_PAGES: BrandFlavorPage[] = [
     match: ["triple berry ice"],
     keyword: "raz triple berry ice",
     taste: [
-      "RAZ Triple Berry Ice mixes three berries into one sweet, juicy flavor and finishes with a cold menthol note.",
-      "It is sold in the RAZ TN9000 device. If you prefer a version without the cold finish, RAZ also sells other Triple Berry flavors; use the table below to see what is listed now.",
+      "RAZ Triple Berry Ice mixes three berries into one sweet, juicy flavor and finishes with a cold note, so it sits between a pure fruit flavor and a menthol one.",
+      "It is sold on the Geek Raz TN9000. Use the Buy section on this page for the current price and stock.",
+    ],
+    colors: ["#d946ef", "#3b82f6"],
+    guide: [
+      {
+        heading: "About RAZ Triple Berry Ice",
+        paragraphs: [
+          "RAZ Triple Berry Ice is a mixed-berry flavor with an icy finish. If you like berry blends and a bit of cold on the exhale, this is the RAZ flavor to look at; if you want the berries without the cold, check the other berry flavors on the RAZ brand page.",
+          "People search for it as \"RAZ Triple Berry Ice\" and as \"Triple Berry Ice Raz TN9000\", so this page covers both, with the device, price and stock in one place.",
+        ],
+      },
+      {
+        heading: "About the Geek Raz TN9000",
+        paragraphs: [
+          "The TN9000 is the RAZ device this flavor is listed on, and in our catalog it is named \"Geek Raz TN9000\". Open the product page for its current puff count, nicotine strength and price.",
+          "If you want to compare it with a berry flavor from another brand, the similar-flavor links below are a good place to start.",
+        ],
+      },
     ],
     related: [["raz", "blue-raz-ice"], ["raz", "blueberry-watermelon"]],
   },

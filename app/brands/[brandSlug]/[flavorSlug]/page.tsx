@@ -8,6 +8,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { BrandFaq } from "@/components/BrandPage/BrandFaq";
 import BrandProductCard from "@/components/BrandPage/BrandProductCard";
+import Image from "next/image";
+import { r2src } from "@/lib/r2-image";
+import { BRAND_BLURBS } from "@/lib/brand-blurbs";
 import {
   BRAND_FLAVOR_PAGES,
   getBrandFlavorPage,
@@ -307,24 +310,49 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
           <span className="text-gray-800">{cfg.flavorName}</span>
         </nav>
 
-        <section className="bg-black text-white text-center py-12 px-6 mt-4">
-          <h1 className="font-unbounded font-bold text-3xl md:text-4xl lg:text-5xl mb-4">{name}</h1>
-          <p className="text-gray-200 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-            {products.length > 1
-              ? `${cfg.flavorName} in ${products.length} ${cfg.brandName} devices${minPrice !== null && maxPrice !== null ? `, $${minPrice.toFixed(2)}${maxPrice > minPrice ? `–$${maxPrice.toFixed(2)}` : ""}` : ""}.`
-              : `${cfg.brandName} ${cfg.flavorName} disposable vape.`}{" "}
-            {inStock.length ? `${inStock.length} in stock with fast US shipping.` : "Available for pre-order."}
-          </p>
-          {minPrice !== null && (
-            <p className="text-gray-300 text-xs mt-3">
-              Subscribe weekly and save {WEEKLY_DISCOUNT}%: from {fmt(subFrom(minPrice))} per device.
-            </p>
-          )}
-          {avgRating !== null && (
-            <p className="text-gray-300 text-xs mt-3">
-              Rated {avgRating.toFixed(1)}/5 by {ratings.length} GetSmoke customer{ratings.length > 1 ? "s" : ""}
-            </p>
-          )}
+        <section
+          className="text-white py-10 md:py-14 mt-4"
+          style={{ background: `linear-gradient(120deg, #08093a 0%, ${cfg.colors?.[0] ?? "#111827"} 55%, ${cfg.colors?.[1] ?? "#000000"} 100%)` }}
+        >
+          <div className="w-11/12 max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-12">
+            <div className="flex-1 text-center md:text-left">
+              <span className="inline-block bg-[#ffdd00] text-[#08093a] font-bold text-xs md:text-sm px-3 py-1 rounded-lg mb-4 uppercase">{cfg.brandName}</span>
+              <h1 className="font-unbounded font-bold text-3xl md:text-4xl lg:text-5xl mb-4">{name}</h1>
+              <p className="text-gray-100 text-sm md:text-base max-w-xl leading-relaxed">
+                {products.length > 1
+                  ? `${cfg.flavorName} in ${products.length} ${cfg.brandName} devices${minPrice !== null && maxPrice !== null ? `, $${minPrice.toFixed(2)}${maxPrice > minPrice ? `–$${maxPrice.toFixed(2)}` : ""}` : ""}.`
+                  : `${cfg.brandName} ${cfg.flavorName} disposable vape.`}{" "}
+                {inStock.length ? `${inStock.length} in stock with fast US shipping.` : "Available for pre-order."}
+              </p>
+              {minPrice !== null && (
+                <p className="text-gray-200 text-xs mt-3">
+                  Subscribe weekly and save {WEEKLY_DISCOUNT}%: from {fmt(subFrom(minPrice))} per device.
+                </p>
+              )}
+              {avgRating !== null && (
+                <p className="text-gray-200 text-xs mt-2">
+                  Rated {avgRating.toFixed(1)}/5 by {ratings.length} GetSmoke customer{ratings.length > 1 ? "s" : ""}
+                </p>
+              )}
+            </div>
+            {(inStock[0] ?? products[0])?.images[0]?.url && (
+              <Link
+                href={`/product/${(inStock[0] ?? products[0]).slug}`}
+                className="shrink-0 bg-white rounded-3xl shadow-2xl p-3 w-56 md:w-72 rotate-2 hover:rotate-0 transition-transform"
+              >
+                <div className="relative w-full" style={{ paddingTop: "100%" }}>
+                  <Image
+                    src={r2src((inStock[0] ?? products[0]).images[0].url)}
+                    alt={`${name} ${modelLabel((inStock[0] ?? products[0]).name, cfg)}`.trim()}
+                    fill
+                    priority
+                    sizes="(max-width: 768px) 224px, 288px"
+                    className="object-contain"
+                  />
+                </div>
+              </Link>
+            )}
+          </div>
         </section>
 
         <section className="w-11/12 max-w-4xl mx-auto mt-8">
@@ -380,9 +408,11 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
               <Link href={`/brands/${cfg.brandSlug}`} className="underline">See all {brand.name} vapes</Link>.
             </p>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
+            <div className="flex flex-wrap justify-center gap-3 md:gap-5">
               {products.map((product) => (
-                <BrandProductCard key={product.id} product={product} />
+                <div key={product.id} className="w-[calc(50%-0.375rem)] md:w-[calc(33.333%-0.85rem)] lg:w-[calc(25%-0.95rem)]">
+                  <BrandProductCard product={product} />
+                </div>
               ))}
             </div>
           )}
@@ -415,6 +445,37 @@ export default async function BrandFlavorLandingPage({ params }: Props) {
             </div>
           </section>
         ))}
+
+        {rows.length > 0 && (
+          <section className="w-11/12 max-w-3xl mx-auto mt-12">
+            <h2 className="font-unbounded font-bold text-xl md:text-2xl mb-5 text-center">{name} at a Glance</h2>
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm">
+              <div className="flex justify-between border-b border-gray-200 pb-2"><dt className="text-gray-500">Brand</dt><dd className="font-semibold">{cfg.brandName}</dd></div>
+              <div className="flex justify-between border-b border-gray-200 pb-2"><dt className="text-gray-500">Flavor</dt><dd className="font-semibold">{cfg.flavorName}</dd></div>
+              <div className="flex justify-between border-b border-gray-200 pb-2"><dt className="text-gray-500">Devices</dt><dd className="font-semibold text-right">{models.join(", ")}</dd></div>
+              {minPrice !== null && maxPrice !== null && (
+                <div className="flex justify-between border-b border-gray-200 pb-2"><dt className="text-gray-500">Price</dt><dd className="font-semibold">{maxPrice > minPrice ? `${fmt(minPrice)} - ${fmt(maxPrice)}` : fmt(minPrice)}</dd></div>
+              )}
+              {mostPuffs && (
+                <div className="flex justify-between border-b border-gray-200 pb-2"><dt className="text-gray-500">Most puffs</dt><dd className="font-semibold">{mostPuffs.puffs.label}</dd></div>
+              )}
+              <div className="flex justify-between border-b border-gray-200 pb-2"><dt className="text-gray-500">Availability</dt><dd className="font-semibold">{inStock.length ? `${inStock.length} in stock` : "Pre-order"}</dd></div>
+              <div className="flex justify-between border-b border-gray-200 pb-2"><dt className="text-gray-500">Age</dt><dd className="font-semibold">21+ only</dd></div>
+              <div className="flex justify-between border-b border-gray-200 pb-2"><dt className="text-gray-500">Weekly subscription</dt><dd className="font-semibold">{WEEKLY_DISCOUNT}% off</dd></div>
+            </dl>
+          </section>
+        )}
+
+        {BRAND_BLURBS[cfg.brandSlug] && (
+          <section className="w-11/12 max-w-3xl mx-auto mt-12">
+            <h2 className="font-unbounded font-bold text-xl md:text-2xl mb-5 text-center">{BRAND_BLURBS[cfg.brandSlug].heading}</h2>
+            <div className="space-y-4">
+              {BRAND_BLURBS[cfg.brandSlug].paragraphs.map((para, i) => (
+                <p key={i} className="text-gray-700 text-sm md:text-base leading-relaxed">{para}</p>
+              ))}
+            </div>
+          </section>
+        )}
 
         {relatedPages.length > 0 && (
           <section className="w-11/12 max-w-4xl mx-auto mt-12 text-center">

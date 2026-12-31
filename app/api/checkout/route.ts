@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
       shippingRateId,
       carrier,
       shippingAmount,
-      _insuranceAmount,  // prefixed to avoid ESLint warning
+      insuranceAmount: insuranceAmountRaw,
       nameOnCard,
       billingStreetAddress,
       billingCity,
@@ -222,7 +222,10 @@ export async function POST(req: NextRequest) {
     const OWNER_TEST_EMAIL = "dmitrywolf20@gmail.com";
     const isOwnerTest = String(email).trim().toLowerCase() === OWNER_TEST_EMAIL;
     const shippingCost = isOwnerTest ? 0 : (clientShipping === 0 && subtotal >= FREE_THRESHOLD ? 0 : Math.min(clientShipping, FLAT_RATE));
-    const insuranceCost = isOwnerTest ? 0 : (_insuranceAmount ? parseFloat(_insuranceAmount) : 0);
+    // Insurance: the browser sends `insuranceAmount`; only 0 or the fixed fee is accepted.
+    const INSURANCE_FEE = 3.0;
+    const requestedInsurance = insuranceAmountRaw ? parseFloat(insuranceAmountRaw) : 0;
+    const insuranceCost = isOwnerTest ? 0 : (requestedInsurance > 0 ? INSURANCE_FEE : 0);
 
     // Coupon: look it up on the server and take the amount from the database,
     // never from the browser. Invalid coupon -> clear error, nothing is charged.
@@ -535,7 +538,7 @@ export async function POST(req: NextRequest) {
         }));
         const failedSubtotal = failedItems.reduce((sum: number, i: { price: number; quantity: number }) => sum + i.price * i.quantity, 0);
         const failedShipping = parseFloat(shippingAmount) || 0;
-        const failedTotal = failedSubtotal + failedShipping + (parseFloat(_insuranceAmount) || 0);
+        const failedTotal = failedSubtotal + failedShipping + (parseFloat(insuranceAmountRaw) || 0);
         const failedOrderNum = String(order.orderNumber || order.id.slice(-8).toUpperCase());
         const failedReason = responseData.responsetext || "Payment processing error";
         const failedAddr = `${shippingName}\n${shippingStreetAddress}\n${shippingCity}, ${shippingState} ${shippingZipCode}`;

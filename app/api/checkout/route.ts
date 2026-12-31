@@ -31,6 +31,8 @@ export async function POST(req: NextRequest) {
       // Subscription fields (optional)
       isSubscription,
       subscriptionFrequency,
+      // Coupon (id only is trusted; amount is re-read from the database)
+      couponId,
       // Checkout shield fields
       shieldTicket,
       shieldNonce,
@@ -221,7 +223,31 @@ export async function POST(req: NextRequest) {
     const isOwnerTest = String(email).trim().toLowerCase() === OWNER_TEST_EMAIL;
     const shippingCost = isOwnerTest ? 0 : (clientShipping === 0 && subtotal >= FREE_THRESHOLD ? 0 : Math.min(clientShipping, FLAT_RATE));
     const insuranceCost = isOwnerTest ? 0 : (_insuranceAmount ? parseFloat(_insuranceAmount) : 0);
-    const finalTotal = subtotal + shippingCost + insuranceCost;
+
+    // Coupon: look it up on the server and take the amount from the database,
+    // never from the browser. Invalid coupon -> clear error, nothing is charged.
+    let couponDiscount = 0;
+    let appliedCoupon: { id: string; code: string } | null = null;
+    if (couponId) {
+      let coupon = null;
+      try {
+        coupon = await prisma.coupon.findUnique({ where: { id: String(couponId) } });
+      } catch {
+        coupon = null;
+      }
+      const couponError =
+        !coupon ? "This coupon is no longer valid. Please remove it and try again."
+        : !coupon.isActive ? "This coupon has been deactivated."
+        : coupon.maxUsages != null && coupon.usageCount >= coupon.maxUsages ? "This coupon has already been used."
+        : coupon.expiresAt && new Date(coupon.expiresAt) < new Date() ? "This coupon has expired."
+        : null;
+      if (couponError || !coupon) {
+        return NextResponse.json({ success: false, message: couponError }, { status: 400 });
+      }
+      couponDiscount = Math.min(Number(coupon.discountAmount) || 0, subtotal);
+      appliedCoupon = { id: coupon.id, code: coupon.code };
+    }
+    const finalTotal = Math.max(0, subtotal - couponDiscount + shippingCost + insuranceCost);
 
     // Step 4: Create order in the database with isPaid = false
     const orderData = {
@@ -233,6 +259,8 @@ export async function POST(req: NextRequest) {
       shippingZipCode,
       isPaid: false,
       totalAmount: finalTotal,
+      couponCode: appliedCoupon?.code ?? null,
+      couponAmount: appliedCoupon ? couponDiscount : null,
       shippingAmount: shippingAmount || null,
       orderItems: {
         create: orderItemsData,
@@ -333,6 +361,26 @@ export async function POST(req: NextRequest) {
           refundStatus: "none",
         },
       });
+
+      // Record coupon usage only after the payment actually went through
+      if (appliedCoupon) {
+        try {
+          await prisma.coupon.update({
+            where: { id: appliedCoupon.id },
+            data: { usageCount: { increment: 1 } },
+          });
+          await prisma.couponUsage.create({
+            data: {
+              couponId: appliedCoupon.id,
+              orderNumber: String(orderNumber),
+              userEmail: email || null,
+              userName: shippingName || null,
+            },
+          });
+        } catch (e) {
+          console.error("[CHECKOUT] coupon usage record failed (payment already taken):", e);
+        }
+      }
 
       // If subscription: save vault ID and create Subscription records for each item
       if (isSubscription && subscriptionFrequency && responseData.customer_vault_id) {

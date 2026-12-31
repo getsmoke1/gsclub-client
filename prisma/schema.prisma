@@ -239,6 +239,8 @@ model Order {
   shippingZipCode       String
   totalAmount           Float // Total amount of the order plus shipping amount
   shippingAmount        String?
+  couponCode            String?
+  couponAmount          Float?
   Shipment              Shipment?
   shippingRateId        String?
   // NMI payment data
